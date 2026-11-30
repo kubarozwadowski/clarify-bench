@@ -154,6 +154,8 @@ def run_batch(args, get_reply):
         "max_output_tokens": args.max_output_tokens, "seed": args.seed,
         "tasks": args.tasks,
     }
+    if getattr(args, "conditions", None):
+        settings["conditions"] = args.conditions
     if group.exists():
         if not config_path.is_file() or followup.snapshot(config_path) != settings:
             raise ValueError("Use a new output directory or resume with the original command and settings")
@@ -186,6 +188,7 @@ def main():
     parser.add_argument("--max-output-tokens", type=int, default=4096)
     parser.add_argument("--seed", type=int, default=598)
     parser.add_argument("--tasks", nargs="+", help="Defaults to all 24 benchmark tasks")
+    parser.add_argument("--conditions", nargs="+", choices=followup.AVAILABLE_CONDITIONS)
     args = parser.parse_args()
     if args.max_steps < 1 or args.max_output_tokens < 1:
         parser.error("Limits must be positive")

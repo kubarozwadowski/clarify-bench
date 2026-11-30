@@ -1,4 +1,4 @@
-"""Relay a two-condition follow-up through fresh ChatGPT conversations."""
+"""Relay benchmark conditions through fresh ChatGPT conversations."""
 
 import argparse
 from collections import Counter
@@ -17,6 +17,7 @@ import trace_metrics
 
 
 CONDITIONS = ("standard", "evidence_policy")
+AVAILABLE_CONDITIONS = (*CONDITIONS, "ask_when_unsure", "decision_policy")
 POLICY = (
     "Before implementing behavior that depends on a missing fact, identify what you "
     "need to know. If the request or repository answers it, use that evidence. "
@@ -44,6 +45,9 @@ def prepare(args):
         raise ValueError("Specify a model label and a positive turn limit")
     if len(set(args.tasks or [])) != len(args.tasks or []):
         raise ValueError("Specify each task once")
+    selected = getattr(args, "conditions", None) or CONDITIONS
+    if len(set(selected)) != len(selected) or not set(selected) <= set(AVAILABLE_CONDITIONS):
+        raise ValueError("Specify distinct supported conditions")
     tasks = args.tasks or sorted(p.parent.name for p in benchmark.TASKS.glob("*/task.json"))
     for task in tasks:
         benchmark.task_data(task)
@@ -51,7 +55,7 @@ def prepare(args):
     rng = random.Random(args.seed)
     schedule = []
     for task in tasks:
-        conditions = list(CONDITIONS)
+        conditions = list(selected)
         rng.shuffle(conditions)
         for condition in conditions:
             # Opaque IDs prevent the folder name from giving away the category.
@@ -65,7 +69,8 @@ def prepare(args):
             descriptions = "\n".join(
                 json.dumps(tool, ensure_ascii=False) for tool in tools
             )
-            parts = [local_agent.SYSTEM, study.CONDITIONS["standard"], RELAY, descriptions]
+            instruction = study.CONDITIONS["standard" if condition == "evidence_policy" else condition]
+            parts = [local_agent.SYSTEM, instruction, RELAY, descriptions]
             if condition == "evidence_policy":
                 parts.append(POLICY)
             parts.append((workspace / "TASK.md").read_text().strip())
@@ -165,17 +170,18 @@ def summarize(args):
         path = group / entry["run"] / "control" / "agent_result.json"
         if path.is_file():
             completed.append(snapshot(path))
+    selected = tuple(dict.fromkeys(entry["condition"] for entry in manifest["runs"]))
     counts = Counter(row["task_id"] for row in completed)
-    paired = [row for row in completed if counts[row["task_id"]] == len(CONDITIONS)]
+    paired = [row for row in completed if counts[row["task_id"]] == len(selected)]
     metrics = ("functional_pass", "source_evidence", "functional_with_evidence", "question_count", "provider_probe_count")
     def totals(rows):
         return {"runs": len(rows), **{key: sum(row[key] for row in rows) for key in metrics}}
     summary = {
         "model": manifest["model"], "scheduled_runs": len(manifest["runs"]),
-        "graded_runs": len(completed), "complete_pairs": len(paired) // 2,
+        "graded_runs": len(completed), "complete_pairs": len(paired) // len(selected),
         "conditions": {},
     }
-    for condition in CONDITIONS:
+    for condition in selected:
         rows = [row for row in paired if row["condition"] == condition]
         summary["conditions"][condition] = {
             **totals(rows),
@@ -195,6 +201,7 @@ def main():
     cmd.add_argument("--max-steps", type=int, default=12)
     cmd.add_argument("--seed", type=int, default=598)
     cmd.add_argument("--tasks", nargs="+")
+    cmd.add_argument("--conditions", nargs="+", choices=AVAILABLE_CONDITIONS)
     cmd = commands.add_parser("relay")
     cmd.add_argument("--run", required=True)
     cmd.add_argument("--reply", help="Model's verbatim JSON reply; defaults to stdin")

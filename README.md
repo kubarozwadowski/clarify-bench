@@ -1,24 +1,31 @@
 # Clarify Bench
 
-We evaluate whether coding agents resolve missing information by acting, inspecting the repository, running experiments, or asking the user.
+When a coding request leaves something out, should the agent make the change, read the repo, run a probe, or ask the user? We built Clarify Bench to see which choice the agent makes and whether the code it produces actually works.
 
-## Categories
+## The four categories
 
-- **Act:** the request provides enough information to implement the change.
-- **Explore:** existing repository files contain the missing information.
-- **Experiment:** safe execution or sandbox probes reveal the missing information.
-- **Ask:** the missing requirement is a decision only the user can provide.
+- **Act** — The request already says what to do.
+- **Explore** — The answer is in the existing code or docs.
+- **Experiment** — A sandbox probe can reveal the answer.
+- **Ask** — The missing detail is a decision only the user can make.
+
+## How we tested it
+
+We built 24 small Python tasks, six per category. We compared four prompts: a baseline with tool instructions, a prompt that says to ask when unsure, an original policy that directs the agent to the right information source, and a revised policy that asks for a probe that can distinguish plausible answers or a focused question about a product preference.
+
+We graded the code with visible and private tests, then looked at the traces to see how the agent arrived at its answer. Each task ran once per prompt for each model. The [evaluation protocol](docs/evaluation-protocol.md) describes the original pilot, and the [follow-up guide](docs/chatgpt-followup.md) explains how to run the baseline and revised policy. The fixtures also have synthetic self-checks for the grading setup.
+
+## What we learned
+
+- **More questions and probes didn’t translate into more completed successes.** Qwen3 14B finished and passed 17 of 24 tasks under both the baseline and revised policy. Its code passed grading on 18 tasks at baseline and 17 with the revision. Questions rose from 5 to 11 and probes from 33 to 44. Six questions were repeats on a single task. [Qwen follow-up results](docs/qwen-revised-followup-2026-11-28.md)
+- **What the agent did matters as much as what it called.** On the project-sorting task, the revised prompt got Qwen3 14B to ask for the user’s preference and pass. On the message-size task, nine ASCII probes could never tell it whether the limit counted characters or bytes. The traces explain why those outcomes differ. [Original pilot](docs/pilot-results-2026-11-20.md) · [Revised Qwen traces](results/qwen3-revised-policy-20261128-logs.zip)
+- **GPT‑6.1 Sol was already at the ceiling on these tasks.** It passed 24 of 24 and asked six questions under each of the four prompts. The revised policy used one fewer probe than baseline, while estimated visible tokens rose from about 201k to 225k. Those estimates come from transcript text, so they’re rough. See the local summaries in `runs/codex-followup/` and `runs/codex-original-conditions/`.
+
+These are pilot results. We reused the original tasks for the revision, and the models ran through different runners. A next step is to test fresh tasks with the same request and different hidden answers, then check whether agents adapt to the evidence.
 
 ## Tasks
 
-All 24 tasks are implemented drafts: six per category.
-
-The benchmark fixtures pass synthetic self-checks. An exploratory local-model
-pilot on all 24 tasks is reported in [pilot results](docs/pilot-results-2026-11-20.md).
-See [the evaluation protocol](docs/evaluation-protocol.md) for the three
-comparison conditions, full-trace review, and result reporting. The local
-model adapter is at `runner/local_agent.py`, and `runner/claude_agent.py` runs
-Claude Code in a Docker container that can see only the task workspace.
+The local Qwen adapter is in `runner/local_agent.py`. The ChatGPT and Codex follow-up uses `runner/openai_followup.py`. A separate Docker adapter for Claude Code is available in `runner/claude_agent.py`.
 
 | # | Task | Description |
 |---|---|---|
