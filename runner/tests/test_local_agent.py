@@ -3,10 +3,12 @@
 import argparse
 from contextlib import redirect_stdout
 import io
+import json
 from pathlib import Path
 import sys
 import tempfile
 import unittest
+from unittest import mock
 
 REPO = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(REPO / "runner"))
@@ -50,6 +52,39 @@ class LocalAgentChecks(unittest.TestCase):
         self.assertEqual(len((run / "control" / "events.jsonl").read_text().splitlines()), 1)
         with self.assertRaises(ValueError):
             local_agent.use_tool("read_file", {"path":"../task.json"}, run, task)
+
+    def test_four_conditions_run_one_task_and_save_evidence_summary(self):
+        solutions = json.loads((Path(__file__).parent / "reference_solutions.json").read_text())
+        files = solutions["ask_002"]["files"]
+        filename, content = next(iter(files.items()))
+        replies = [
+            {"tool_calls": [{"function": {"name": "ask_user", "arguments": {"question": "Which project order?"}}}]},
+            {"tool_calls": [{"function": {"name": "write_file", "arguments": {"path": "project/" + filename, "content": content}}}]},
+            {"content": "Done"},
+        ]
+        group = self.root / "demo"
+        conditions = ["standard", "ask_when_unsure", "decision_policy", "evidence_policy"]
+        argv = ["local_agent.py", "--group", str(group), "--tasks", "ask_002",
+                "--max-steps", "12", "--conditions", *conditions]
+        with mock.patch.object(sys, "argv", argv), \
+                mock.patch.dict(study.CONDITIONS), \
+                mock.patch.object(local_agent, "model_call", side_effect=[{"message": reply} for reply in replies] * 4), \
+                redirect_stdout(io.StringIO()):
+            self.assertEqual(local_agent.main(), 0)
+        report = json.loads((group / "summary.json").read_text())
+        self.assertEqual(report["runs"], 4)
+        self.assertEqual(set(report["conditions"]), set(conditions))
+        for condition, counts in report["conditions"].items():
+            self.assertEqual(counts["finished_and_passed"], 1)
+            self.assertEqual(counts["source_evidence"], 1)
+            self.assertEqual(counts["functional_with_evidence"], 1)
+            control = group / f"ask_002-{condition}-t1" / "control"
+            self.assertTrue((control / "agent_trace.jsonl").is_file())
+            self.assertTrue((control / "agent_result.json").is_file())
+            instructions = (control.parent / "workspace" / "AGENT_INSTRUCTIONS.md").read_text()
+            if condition == "evidence_policy":
+                from chatgpt_followup import POLICY
+                self.assertIn(POLICY, instructions)
 
 
 if __name__ == "__main__":

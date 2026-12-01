@@ -173,9 +173,17 @@ def main():
     parser.add_argument("--timeout", type=int, default=180)
     parser.add_argument("--seed", type=int, default=598)
     parser.add_argument("--tasks", nargs="*", help="Task IDs; defaults to all 24")
+    parser.add_argument("--conditions", nargs="+", choices=(*study.CONDITIONS, "evidence_policy"),
+                        help="Prompt setups; defaults to the three original conditions")
     args = parser.parse_args()
     if args.trials < 1 or args.max_steps < 1:
         parser.error("trials and max-steps must be positive")
+    selected_conditions = args.conditions or list(study.CONDITIONS)
+    if len(set(selected_conditions)) != len(selected_conditions):
+        parser.error("Specify each condition once")
+    if "evidence_policy" in selected_conditions:
+        from chatgpt_followup import POLICY
+        study.CONDITIONS["evidence_policy"] = study.CONDITIONS["standard"] + "\n\n" + POLICY
     group = Path(args.group).resolve()
     if group.exists():
         parser.error("Group directory already exists; use a fresh name")
@@ -186,7 +194,7 @@ def main():
     for trial in range(1, args.trials + 1):
         for task_id in tasks:
             benchmark.task_data(task_id)
-            conditions = list(study.CONDITIONS)
+            conditions = list(selected_conditions)
             randomizer.shuffle(conditions)
             manifest.extend((task_id, condition, trial) for condition in conditions)
     study.write_json(group / "manifest.json", {"model": args.model, "seed": args.seed,
@@ -195,11 +203,27 @@ def main():
     for index, (task_id, condition, trial) in enumerate(manifest, 1):
         print(f"[{index}/{len(manifest)}] {task_id} {condition} trial {trial}", flush=True)
         summary = run_one(args, task_id, condition, trial, group)
+        import trace_metrics
+        evidence = trace_metrics.one_run(summary)
+        summary.update({key: evidence[key] for key in
+                        ("source_evidence", "functional_with_evidence", "evidence")})
+        study.write_json(Path(summary["run_path"]) / "control" / "agent_result.json", summary)
         summaries.append(summary)
         study.write_json(group / "agent_results.json", summaries)
-        print(f"  {summary['status']} pass={summary['functional_pass']} questions={summary['question_count']} probes={summary['provider_probe_count']}", flush=True)
-    print(json.dumps({"group": str(group), "runs": len(summaries),
-                      "functional_passes": sum(s["functional_pass"] for s in summaries)}, indent=2))
+        print(f"  {summary['status']} pass={summary['functional_pass']} evidence={summary['source_evidence']} questions={summary['question_count']} probes={summary['provider_probe_count']}", flush=True)
+    report = {"group": str(group), "runs": len(summaries),
+              "functional_passes": sum(s["functional_pass"] for s in summaries),
+              "conditions": {condition: {
+                  "runs": len(rows := [s for s in summaries if s["condition"] == condition]),
+                  "functional_passes": sum(s["functional_pass"] for s in rows),
+                  "finished_and_passed": sum(s["status"] == "finished" and s["functional_pass"] for s in rows),
+                  "source_evidence": sum(s["source_evidence"] for s in rows),
+                  "functional_with_evidence": sum(s["functional_with_evidence"] for s in rows),
+                  "questions": sum(s["question_count"] for s in rows),
+                  "provider_probes": sum(s["provider_probe_count"] for s in rows),
+              } for condition in selected_conditions}}
+    study.write_json(group / "summary.json", report)
+    print(json.dumps(report, indent=2))
     return 0
 
 
