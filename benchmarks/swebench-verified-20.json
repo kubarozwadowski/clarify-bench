@@ -1,0 +1,188 @@
+{
+  "max_steps": 20,
+  "seed": 598,
+  "selection": "Uniform sample from SymPy Verified test tasks excluding the two smoke tasks.",
+  "tasks": [
+    {
+      "instance_id": "sympy__sympy-13757",
+      "order": [
+        "decision_policy",
+        "standard"
+      ],
+      "image_ref": "swebench/sweb.eval.x86_64.sympy_1776_sympy-13757@sha256:82b4764129702dc1e39c5bdda8af519b9535dbe4cd975bcef234789e2711a47f",
+      "image_id": "sha256:82b4764129702dc1e39c5bdda8af519b9535dbe4cd975bcef234789e2711a47f"
+    },
+    {
+      "instance_id": "sympy__sympy-21930",
+      "order": [
+        "standard",
+        "decision_policy"
+      ],
+      "image_ref": "swebench/sweb.eval.x86_64.sympy_1776_sympy-21930@sha256:ac9b1c65d632e5a3d1af240db144ff27ed9a70b5507705d50480ede6899125d1",
+      "image_id": "sha256:ac9b1c65d632e5a3d1af240db144ff27ed9a70b5507705d50480ede6899125d1"
+    },
+    {
+      "instance_id": "sympy__sympy-23950",
+      "order": [
+        "standard",
+        "decision_policy"
+      ],
+      "image_ref": "swebench/sweb.eval.x86_64.sympy_1776_sympy-23950@sha256:3332a07cc5df8ca74a7b48b958155cb8f3ceed2e7ccebde20fcea6930a69562f",
+      "image_id": "sha256:3332a07cc5df8ca74a7b48b958155cb8f3ceed2e7ccebde20fcea6930a69562f"
+    },
+    {
+      "instance_id": "sympy__sympy-24661",
+      "order": [
+        "decision_policy",
+        "standard"
+      ],
+      "image_ref": "swebench/sweb.eval.x86_64.sympy_1776_sympy-24661@sha256:0502d0c2f209a86adcb61d927e46eb8e81df47707eefb9502e2c918ce88ae5e2",
+      "image_id": "sha256:0502d0c2f209a86adcb61d927e46eb8e81df47707eefb9502e2c918ce88ae5e2"
+    },
+    {
+      "instance_id": "sympy__sympy-22456",
+      "order": [
+        "standard",
+        "decision_policy"
+      ],
+      "image_ref": "swebench/sweb.eval.x86_64.sympy_1776_sympy-22456@sha256:ffa413d994c2217162a352c8bd711b6ece23b0f0a3941b4f5071b52fdcc9bc64",
+      "image_id": "sha256:ffa413d994c2217162a352c8bd711b6ece23b0f0a3941b4f5071b52fdcc9bc64"
+    },
+    {
+      "instance_id": "sympy__sympy-19783",
+      "order": [
+        "decision_policy",
+        "standard"
+      ],
+      "image_ref": "swebench/sweb.eval.x86_64.sympy_1776_sympy-19783@sha256:f479dc5ad70891339f836122f10dcbf3e2fb24c7ffc7cf0eb0a682595e7c1db3",
+      "image_id": "sha256:f479dc5ad70891339f836122f10dcbf3e2fb24c7ffc7cf0eb0a682595e7c1db3"
+    },
+    {
+      "instance_id": "sympy__sympy-19637",
+      "order": [
+        "standard",
+        "decision_policy"
+      ],
+      "image_ref": "swebench/sweb.eval.x86_64.sympy_1776_sympy-19637@sha256:956f0b8b048011ead5ff6d46007527a4cb4e1007e4f74fd1c935df6420730d8f",
+      "image_id": "sha256:956f0b8b048011ead5ff6d46007527a4cb4e1007e4f74fd1c935df6420730d8f"
+    },
+    {
+      "instance_id": "sympy__sympy-18211",
+      "order": [
+        "standard",
+        "decision_policy"
+      ],
+      "image_ref": "swebench/sweb.eval.x86_64.sympy_1776_sympy-18211@sha256:5b03a01d5871b1f8148add41dcd69240b064ed3df13b8347a6e2baa10b20da86",
+      "image_id": "sha256:5b03a01d5871b1f8148add41dcd69240b064ed3df13b8347a6e2baa10b20da86"
+    },
+    {
+      "instance_id": "sympy__sympy-11618",
+      "order": [
+        "standard",
+        "decision_policy"
+      ],
+      "image_ref": "swebench/sweb.eval.x86_64.sympy_1776_sympy-11618@sha256:744c19afa2b657ef131aea81a85d1c9cf86fe934b50db44443a5fdcdc9ac9649",
+      "image_id": "sha256:744c19afa2b657ef131aea81a85d1c9cf86fe934b50db44443a5fdcdc9ac9649"
+    },
+    {
+      "instance_id": "sympy__sympy-19040",
+      "order": [
+        "standard",
+        "decision_policy"
+      ],
+      "image_ref": "swebench/sweb.eval.x86_64.sympy_1776_sympy-19040@sha256:2238ea21e03d1548e7f3e5345fb924aba8459c99f8697270f8e04aa3661136b4",
+      "image_id": "sha256:2238ea21e03d1548e7f3e5345fb924aba8459c99f8697270f8e04aa3661136b4"
+    },
+    {
+      "instance_id": "sympy__sympy-16450",
+      "order": [
+        "decision_policy",
+        "standard"
+      ],
+      "image_ref": "swebench/sweb.eval.x86_64.sympy_1776_sympy-16450@sha256:3dc2ba041aadc8d34042c89d09d1570f804665c60413b111ceaf50a58dc982a4",
+      "image_id": "sha256:3dc2ba041aadc8d34042c89d09d1570f804665c60413b111ceaf50a58dc982a4"
+    },
+    {
+      "instance_id": "sympy__sympy-24562",
+      "order": [
+        "decision_policy",
+        "standard"
+      ],
+      "image_ref": "swebench/sweb.eval.x86_64.sympy_1776_sympy-24562@sha256:776086d668f184408eb410669894ed1721bd813aa01af4ffd2884e3312a843da",
+      "image_id": "sha256:776086d668f184408eb410669894ed1721bd813aa01af4ffd2884e3312a843da"
+    },
+    {
+      "instance_id": "sympy__sympy-24213",
+      "order": [
+        "decision_policy",
+        "standard"
+      ],
+      "image_ref": "swebench/sweb.eval.x86_64.sympy_1776_sympy-24213@sha256:a458bae7d95f469fa8e438da0a39a2d168e93f70239155dbd833934948f2b296",
+      "image_id": "sha256:a458bae7d95f469fa8e438da0a39a2d168e93f70239155dbd833934948f2b296"
+    },
+    {
+      "instance_id": "sympy__sympy-15345",
+      "order": [
+        "decision_policy",
+        "standard"
+      ],
+      "image_ref": "swebench/sweb.eval.x86_64.sympy_1776_sympy-15345@sha256:49fa46483cdfdc4d806eadfb39f7cb50ef608fb5037ccb6d38687984f3e9fa34",
+      "image_id": "sha256:49fa46483cdfdc4d806eadfb39f7cb50ef608fb5037ccb6d38687984f3e9fa34"
+    },
+    {
+      "instance_id": "sympy__sympy-20438",
+      "order": [
+        "standard",
+        "decision_policy"
+      ],
+      "image_ref": "swebench/sweb.eval.x86_64.sympy_1776_sympy-20438@sha256:39b73ea4ac249445471138bcf090361b7c5aee24f9d4e01f273ffc86414573c9",
+      "image_id": "sha256:39b73ea4ac249445471138bcf090361b7c5aee24f9d4e01f273ffc86414573c9"
+    },
+    {
+      "instance_id": "sympy__sympy-17139",
+      "order": [
+        "standard",
+        "decision_policy"
+      ],
+      "image_ref": "swebench/sweb.eval.x86_64.sympy_1776_sympy-17139@sha256:9a8111742e0548816d920a27ba259ebde7647f4e46e7522c61647990dd35713c",
+      "image_id": "sha256:9a8111742e0548816d920a27ba259ebde7647f4e46e7522c61647990dd35713c"
+    },
+    {
+      "instance_id": "sympy__sympy-16792",
+      "order": [
+        "decision_policy",
+        "standard"
+      ],
+      "image_ref": "swebench/sweb.eval.x86_64.sympy_1776_sympy-16792@sha256:2cb71c3fea9be968b204a39cb1af5d178f32af3cf916b0383f51c65f9c3181ab",
+      "image_id": "sha256:2cb71c3fea9be968b204a39cb1af5d178f32af3cf916b0383f51c65f9c3181ab"
+    },
+    {
+      "instance_id": "sympy__sympy-22080",
+      "order": [
+        "standard",
+        "decision_policy"
+      ],
+      "image_ref": "swebench/sweb.eval.x86_64.sympy_1776_sympy-22080@sha256:7d31053ec5586fbcc013e528671f6a1fa0060871be0d1ef31e61709e61a86018",
+      "image_id": "sha256:7d31053ec5586fbcc013e528671f6a1fa0060871be0d1ef31e61709e61a86018"
+    },
+    {
+      "instance_id": "sympy__sympy-13551",
+      "order": [
+        "decision_policy",
+        "standard"
+      ],
+      "image_ref": "swebench/sweb.eval.x86_64.sympy_1776_sympy-13551@sha256:42cf3d31011204d6220acf6b415046ea3caee46640f51137ad062cebc868240c",
+      "image_id": "sha256:42cf3d31011204d6220acf6b415046ea3caee46640f51137ad062cebc868240c"
+    },
+    {
+      "instance_id": "sympy__sympy-21612",
+      "order": [
+        "decision_policy",
+        "standard"
+      ],
+      "image_ref": "swebench/sweb.eval.x86_64.sympy_1776_sympy-21612@sha256:437a3dfe3b51447b629262879d8dec70c613fd9a1ef9e475454546c7fa740e9a",
+      "image_id": "sha256:437a3dfe3b51447b629262879d8dec70c613fd9a1ef9e475454546c7fa740e9a"
+    }
+  ],
+  "task_repo_commit": "3d07b464b7b311a0cbfb5ed5b2d8a3b96f84a33d"
+}

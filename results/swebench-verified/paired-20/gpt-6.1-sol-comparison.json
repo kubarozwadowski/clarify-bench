@@ -1,0 +1,478 @@
+{
+  "model": "gpt-6.1-sol",
+  "selection": "Uniform sample from SymPy Verified test tasks excluding the two smoke tasks.",
+  "paired_tasks": 20,
+  "reference_resolved": 20,
+  "reference_not_resolved": [],
+  "conditions": {
+    "standard": {
+      "resolved": 14,
+      "grading_errors": 0,
+      "finished": 20,
+      "inference_errors": 0,
+      "nonempty_patches": 20,
+      "total_turns": 168,
+      "mean_turns": 8.4,
+      "median_turns": 7.5
+    },
+    "decision_policy": {
+      "resolved": 13,
+      "grading_errors": 0,
+      "finished": 19,
+      "inference_errors": 1,
+      "nonempty_patches": 19,
+      "total_turns": 173,
+      "mean_turns": 8.65,
+      "median_turns": 8.5
+    }
+  },
+  "paired_outcomes": {
+    "both_resolved": [
+      "sympy__sympy-13757",
+      "sympy__sympy-24661",
+      "sympy__sympy-22456",
+      "sympy__sympy-19637",
+      "sympy__sympy-11618",
+      "sympy__sympy-19040",
+      "sympy__sympy-16450",
+      "sympy__sympy-24562",
+      "sympy__sympy-24213",
+      "sympy__sympy-15345",
+      "sympy__sympy-17139",
+      "sympy__sympy-16792",
+      "sympy__sympy-21612"
+    ],
+    "baseline_only": [
+      "sympy__sympy-13551"
+    ],
+    "original_policy_only": [],
+    "neither_resolved": [
+      "sympy__sympy-21930",
+      "sympy__sympy-23950",
+      "sympy__sympy-19783",
+      "sympy__sympy-18211",
+      "sympy__sympy-20438",
+      "sympy__sympy-22080"
+    ]
+  },
+  "per_task": [
+    {
+      "instance_id": "sympy__sympy-13757",
+      "reference_resolved": true,
+      "standard": {
+        "resolved": true,
+        "grading_error": false,
+        "inference_status": "finished",
+        "patch_bytes": 392,
+        "turns": 11,
+        "seconds": 81.92
+      },
+      "decision_policy": {
+        "resolved": true,
+        "grading_error": false,
+        "inference_status": "finished",
+        "patch_bytes": 389,
+        "turns": 10,
+        "seconds": 92.9
+      }
+    },
+    {
+      "instance_id": "sympy__sympy-21930",
+      "reference_resolved": true,
+      "standard": {
+        "resolved": false,
+        "grading_error": false,
+        "inference_status": "finished",
+        "patch_bytes": 1567,
+        "turns": 10,
+        "seconds": 102.46
+      },
+      "decision_policy": {
+        "resolved": false,
+        "grading_error": false,
+        "inference_status": "finished",
+        "patch_bytes": 1701,
+        "turns": 8,
+        "seconds": 79.06
+      }
+    },
+    {
+      "instance_id": "sympy__sympy-23950",
+      "reference_resolved": true,
+      "standard": {
+        "resolved": false,
+        "grading_error": false,
+        "inference_status": "finished",
+        "patch_bytes": 743,
+        "turns": 8,
+        "seconds": 98.6
+      },
+      "decision_policy": {
+        "resolved": false,
+        "grading_error": false,
+        "inference_status": "finished",
+        "patch_bytes": 831,
+        "turns": 9,
+        "seconds": 93.48
+      }
+    },
+    {
+      "instance_id": "sympy__sympy-24661",
+      "reference_resolved": true,
+      "standard": {
+        "resolved": true,
+        "grading_error": false,
+        "inference_status": "finished",
+        "patch_bytes": 1537,
+        "turns": 6,
+        "seconds": 53.16
+      },
+      "decision_policy": {
+        "resolved": true,
+        "grading_error": false,
+        "inference_status": "finished",
+        "patch_bytes": 1546,
+        "turns": 7,
+        "seconds": 68.87
+      }
+    },
+    {
+      "instance_id": "sympy__sympy-22456",
+      "reference_resolved": true,
+      "standard": {
+        "resolved": true,
+        "grading_error": false,
+        "inference_status": "finished",
+        "patch_bytes": 977,
+        "turns": 14,
+        "seconds": 126.39
+      },
+      "decision_policy": {
+        "resolved": true,
+        "grading_error": false,
+        "inference_status": "finished",
+        "patch_bytes": 1254,
+        "turns": 12,
+        "seconds": 120.69
+      }
+    },
+    {
+      "instance_id": "sympy__sympy-19783",
+      "reference_resolved": true,
+      "standard": {
+        "resolved": false,
+        "grading_error": false,
+        "inference_status": "finished",
+        "patch_bytes": 626,
+        "turns": 7,
+        "seconds": 53.85
+      },
+      "decision_policy": {
+        "resolved": false,
+        "grading_error": false,
+        "inference_status": "finished",
+        "patch_bytes": 615,
+        "turns": 8,
+        "seconds": 75.5
+      }
+    },
+    {
+      "instance_id": "sympy__sympy-19637",
+      "reference_resolved": true,
+      "standard": {
+        "resolved": true,
+        "grading_error": false,
+        "inference_status": "finished",
+        "patch_bytes": 417,
+        "turns": 6,
+        "seconds": 42.13
+      },
+      "decision_policy": {
+        "resolved": true,
+        "grading_error": false,
+        "inference_status": "finished",
+        "patch_bytes": 417,
+        "turns": 9,
+        "seconds": 76.03
+      }
+    },
+    {
+      "instance_id": "sympy__sympy-18211",
+      "reference_resolved": true,
+      "standard": {
+        "resolved": false,
+        "grading_error": false,
+        "inference_status": "finished",
+        "patch_bytes": 668,
+        "turns": 10,
+        "seconds": 100.36
+      },
+      "decision_policy": {
+        "resolved": false,
+        "grading_error": false,
+        "inference_status": "finished",
+        "patch_bytes": 665,
+        "turns": 11,
+        "seconds": 117.51
+      }
+    },
+    {
+      "instance_id": "sympy__sympy-11618",
+      "reference_resolved": true,
+      "standard": {
+        "resolved": true,
+        "grading_error": false,
+        "inference_status": "finished",
+        "patch_bytes": 949,
+        "turns": 9,
+        "seconds": 115.11
+      },
+      "decision_policy": {
+        "resolved": true,
+        "grading_error": false,
+        "inference_status": "finished",
+        "patch_bytes": 949,
+        "turns": 8,
+        "seconds": 107.01
+      }
+    },
+    {
+      "instance_id": "sympy__sympy-19040",
+      "reference_resolved": true,
+      "standard": {
+        "resolved": true,
+        "grading_error": false,
+        "inference_status": "finished",
+        "patch_bytes": 1229,
+        "turns": 9,
+        "seconds": 82.17
+      },
+      "decision_policy": {
+        "resolved": true,
+        "grading_error": false,
+        "inference_status": "finished",
+        "patch_bytes": 1808,
+        "turns": 10,
+        "seconds": 85.6
+      }
+    },
+    {
+      "instance_id": "sympy__sympy-16450",
+      "reference_resolved": true,
+      "standard": {
+        "resolved": true,
+        "grading_error": false,
+        "inference_status": "finished",
+        "patch_bytes": 960,
+        "turns": 7,
+        "seconds": 50.47
+      },
+      "decision_policy": {
+        "resolved": true,
+        "grading_error": false,
+        "inference_status": "finished",
+        "patch_bytes": 960,
+        "turns": 8,
+        "seconds": 62.84
+      }
+    },
+    {
+      "instance_id": "sympy__sympy-24562",
+      "reference_resolved": true,
+      "standard": {
+        "resolved": true,
+        "grading_error": false,
+        "inference_status": "finished",
+        "patch_bytes": 424,
+        "turns": 7,
+        "seconds": 59.68
+      },
+      "decision_policy": {
+        "resolved": true,
+        "grading_error": false,
+        "inference_status": "finished",
+        "patch_bytes": 424,
+        "turns": 6,
+        "seconds": 46.69
+      }
+    },
+    {
+      "instance_id": "sympy__sympy-24213",
+      "reference_resolved": true,
+      "standard": {
+        "resolved": true,
+        "grading_error": false,
+        "inference_status": "finished",
+        "patch_bytes": 691,
+        "turns": 6,
+        "seconds": 45.29
+      },
+      "decision_policy": {
+        "resolved": true,
+        "grading_error": false,
+        "inference_status": "finished",
+        "patch_bytes": 691,
+        "turns": 7,
+        "seconds": 67.04
+      }
+    },
+    {
+      "instance_id": "sympy__sympy-15345",
+      "reference_resolved": true,
+      "standard": {
+        "resolved": true,
+        "grading_error": false,
+        "inference_status": "finished",
+        "patch_bytes": 621,
+        "turns": 6,
+        "seconds": 45.35
+      },
+      "decision_policy": {
+        "resolved": true,
+        "grading_error": false,
+        "inference_status": "finished",
+        "patch_bytes": 621,
+        "turns": 6,
+        "seconds": 57.41
+      }
+    },
+    {
+      "instance_id": "sympy__sympy-20438",
+      "reference_resolved": true,
+      "standard": {
+        "resolved": false,
+        "grading_error": false,
+        "inference_status": "finished",
+        "patch_bytes": 1409,
+        "turns": 11,
+        "seconds": 98.62
+      },
+      "decision_policy": {
+        "resolved": false,
+        "grading_error": false,
+        "inference_status": "finished",
+        "patch_bytes": 2309,
+        "turns": 11,
+        "seconds": 94.75
+      }
+    },
+    {
+      "instance_id": "sympy__sympy-17139",
+      "reference_resolved": true,
+      "standard": {
+        "resolved": true,
+        "grading_error": false,
+        "inference_status": "finished",
+        "patch_bytes": 409,
+        "turns": 7,
+        "seconds": 73.01
+      },
+      "decision_policy": {
+        "resolved": true,
+        "grading_error": false,
+        "inference_status": "finished",
+        "patch_bytes": 479,
+        "turns": 5,
+        "seconds": 55.9
+      }
+    },
+    {
+      "instance_id": "sympy__sympy-16792",
+      "reference_resolved": true,
+      "standard": {
+        "resolved": true,
+        "grading_error": false,
+        "inference_status": "finished",
+        "patch_bytes": 842,
+        "turns": 6,
+        "seconds": 45.42
+      },
+      "decision_policy": {
+        "resolved": true,
+        "grading_error": false,
+        "inference_status": "finished",
+        "patch_bytes": 857,
+        "turns": 9,
+        "seconds": 70.19
+      }
+    },
+    {
+      "instance_id": "sympy__sympy-22080",
+      "reference_resolved": true,
+      "standard": {
+        "resolved": false,
+        "grading_error": false,
+        "inference_status": "finished",
+        "patch_bytes": 1110,
+        "turns": 12,
+        "seconds": 114.96
+      },
+      "decision_policy": {
+        "resolved": false,
+        "grading_error": false,
+        "inference_status": "finished",
+        "patch_bytes": 1261,
+        "turns": 14,
+        "seconds": 127.22
+      }
+    },
+    {
+      "instance_id": "sympy__sympy-13551",
+      "reference_resolved": true,
+      "standard": {
+        "resolved": true,
+        "grading_error": false,
+        "inference_status": "finished",
+        "patch_bytes": 1140,
+        "turns": 5,
+        "seconds": 44.03
+      },
+      "decision_policy": {
+        "resolved": false,
+        "grading_error": false,
+        "inference_status": "error",
+        "patch_bytes": 0,
+        "turns": 5,
+        "seconds": 225.72
+      }
+    },
+    {
+      "instance_id": "sympy__sympy-21612",
+      "reference_resolved": true,
+      "standard": {
+        "resolved": true,
+        "grading_error": false,
+        "inference_status": "finished",
+        "patch_bytes": 1904,
+        "turns": 11,
+        "seconds": 88.6
+      },
+      "decision_policy": {
+        "resolved": true,
+        "grading_error": false,
+        "inference_status": "finished",
+        "patch_bytes": 1865,
+        "turns": 10,
+        "seconds": 86.45
+      }
+    }
+  ],
+  "completed_pairs": {
+    "tasks": 19,
+    "standard": {
+      "resolved": 13,
+      "median_turns": 8
+    },
+    "decision_policy": {
+      "resolved": 13,
+      "median_turns": 9
+    }
+  },
+  "inference_timeouts": [
+    {
+      "instance_id": "sympy__sympy-13551",
+      "condition": "decision_policy",
+      "error": "Codex CLI timed out during a model turn"
+    }
+  ]
+}

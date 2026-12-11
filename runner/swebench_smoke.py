@@ -37,6 +37,21 @@ def image_reference(task_id, image):
     return image.removesuffix(":latest") + "@" + IMAGE_DIGESTS[task_id]
 
 
+def model_relay(backend, model, effort, ollama_url):
+    if backend == "codex":
+        executable = find_codex()
+        settings = {"model": model, "effort": effort}
+
+        def get_reply(messages):
+            return codex_reply(settings, messages, executable)[0]
+    else:
+        def get_reply(messages):
+            response = model_call(ollama_url, model, messages, 180, 1,
+                                  tools=[], num_ctx=32768)
+            return response["message"]["content"].strip()
+    return get_reply
+
+
 def docker(*args, timeout=120, check=True):
     result = subprocess.run(
         ["docker", *args], capture_output=True, text=True, timeout=timeout,
@@ -55,7 +70,7 @@ def shell(container, command, *, check=False):
     )
 
 
-def run_task(args, task_id, get_reply):
+def run_task(args, task_id, get_reply, *, image=None, instructions=None):
     task_dir = args.task_repo / "tasks" / task_id
     fields = dict(
         line.split(": ", 1) for line in (task_dir / "task.yaml").read_text().splitlines()
@@ -63,12 +78,15 @@ def run_task(args, task_id, get_reply):
     )
     issue = (task_dir / "problem_statement.md").read_text()
     trace = args.output / f"{task_id}.jsonl"
-    messages = [{"role": "user", "content": PROMPT + issue}]
+    prompt = PROMPT
+    if instructions:
+        prompt = PROMPT.removesuffix("Issue:\n") + instructions + "\n\nIssue:\n"
+    messages = [{"role": "user", "content": prompt + issue}]
     emit_event(trace, {"type": "start", "task": task_id, "model": args.model,
                        "limit": args.max_steps, "prompt": messages[0]["content"]})
     container = docker(
         "run", "--detach", "--rm", "--pull=never", "--platform=linux/amd64",
-        "--network=none", image_reference(task_id, fields["image"]),
+        "--network=none", image or image_reference(task_id, fields["image"]),
         "sleep", "2h",
     ).stdout.strip()
     try:
@@ -123,17 +141,7 @@ def main():
     if args.max_steps < 1:
         parser.error("--max-steps must be positive")
     args.model = args.model or ("gpt-6.1-sol" if args.backend == "codex" else "qwen3:14b")
-    if args.backend == "codex":
-        executable = find_codex()
-        settings = {"model": args.model, "effort": "low"}
-
-        def get_reply(messages):
-            return codex_reply(settings, messages, executable)[0]
-    else:
-        def get_reply(messages):
-            response = model_call(args.ollama_url, args.model, messages, 180, 1,
-                                  tools=[], num_ctx=32768)
-            return response["message"]["content"].strip()
+    get_reply = model_relay(args.backend, args.model, "low", args.ollama_url)
 
     docker("info", "--format", "{{.ServerVersion}}")
     args.output.mkdir(parents=True, exist_ok=False)
