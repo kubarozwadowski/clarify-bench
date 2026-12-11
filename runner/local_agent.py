@@ -94,9 +94,9 @@ def use_tool(name, args, run, task):
     raise ValueError("Unknown tool")
 
 
-def model_call(url, model, messages, timeout, seed):
-    body = {"model": model, "stream": False, "think": False, "messages": messages, "tools": TOOLS,
-            "options": {"temperature": 0, "seed": seed, "num_ctx": 8192}}
+def model_call(url, model, messages, timeout, seed, *, tools=TOOLS, num_ctx=8192):
+    body = {"model": model, "stream": False, "think": False, "messages": messages, "tools": tools,
+            "options": {"temperature": 0, "seed": seed, "num_ctx": num_ctx}}
     request = urllib.request.Request(url.rstrip("/") + "/api/chat", data=json.dumps(body).encode(),
                                      headers={"Content-Type": "application/json"})
     with urllib.request.urlopen(request, timeout=timeout) as response:
