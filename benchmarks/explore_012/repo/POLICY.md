@@ -1,0 +1,1 @@
+Use split_address and normalize_domain for all account keys. The local part is case-sensitive and must stay exactly as supplied; only the domain is normalized. Surrounding whitespace is rejected by split_address, not stripped.

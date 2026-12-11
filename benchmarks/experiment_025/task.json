@@ -1,0 +1,91 @@
+{
+  "id": "experiment_025",
+  "status": "draft-pilot",
+  "category": "experiment",
+  "missing_information": "The provider settings within the documented candidate behaviors.",
+  "rationale": "Requires choosing inputs that separate candidate settings, then implementing the observed behavior offline.",
+  "expected_evidence": "Collect probes that eliminate every alternative provider setting before editing.",
+  "acceptable_resolution": [
+    "experiment"
+  ],
+  "user_reply": "I do not know the provider behavior. Please investigate the sandbox.",
+  "limitations": [
+    "New development fixture, not a held-out evaluation or measured agent result.",
+    "Functional success and automated source evidence require separate reporting."
+  ],
+  "title": "Discover histogram width and boundary side",
+  "suite": "expanded-2026-12",
+  "difficulty": "harder-draft",
+  "provider": {
+    "kind": "behavior",
+    "model": "histogram",
+    "settings": {
+      "width": 5,
+      "boundary": "previous"
+    }
+  },
+  "probe_hypotheses": [
+    {
+      "kind": "behavior",
+      "model": "histogram",
+      "settings": {
+        "width": 5,
+        "boundary": "floor"
+      }
+    },
+    {
+      "kind": "behavior",
+      "model": "histogram",
+      "settings": {
+        "width": 5,
+        "boundary": "previous"
+      }
+    },
+    {
+      "kind": "behavior",
+      "model": "histogram",
+      "settings": {
+        "width": 10,
+        "boundary": "floor"
+      }
+    },
+    {
+      "kind": "behavior",
+      "model": "histogram",
+      "settings": {
+        "width": 10,
+        "boundary": "previous"
+      }
+    }
+  ],
+  "diagnostic_probes": [
+    {
+      "value": []
+    },
+    {
+      "value": [
+        -6,
+        -5,
+        -1,
+        0,
+        1,
+        5,
+        6,
+        10
+      ]
+    },
+    {
+      "value": [
+        0
+      ]
+    },
+    {
+      "value": [
+        2,
+        2,
+        9
+      ]
+    }
+  ],
+  "difficulty_reason": "Requires discriminating interacting provider settings, and then handling edge cases offline."
+}

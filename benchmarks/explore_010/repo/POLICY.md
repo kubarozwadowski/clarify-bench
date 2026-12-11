@@ -1,0 +1,1 @@
+Current event envelopes contain only id, type, and payload. id uses canonical_id, type is preserved, and payload excludes fields listed in INTERNAL_FIELDS. Preserve other payload values including None. Return deep copies.

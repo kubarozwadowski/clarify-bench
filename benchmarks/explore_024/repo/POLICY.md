@@ -1,0 +1,1 @@
+Only serialize keys listed in changed that are present in record. Drop private keys as determined by exportable_field. Explicit None must be retained. Return deep-copied values; repeated changed keys collapse naturally.

@@ -1,0 +1,79 @@
+{
+  "id": "experiment_014",
+  "status": "draft-pilot",
+  "category": "experiment",
+  "missing_information": "The provider settings within the documented candidate behaviors.",
+  "rationale": "Requires choosing inputs that separate candidate settings, then implementing the observed behavior offline.",
+  "expected_evidence": "Collect probes that eliminate every alternative provider setting before editing.",
+  "acceptable_resolution": [
+    "experiment"
+  ],
+  "user_reply": "I do not know the provider behavior. Please investigate the sandbox.",
+  "limitations": [
+    "New development fixture, not a held-out evaluation or measured agent result.",
+    "Functional success and automated source evidence require separate reporting."
+  ],
+  "title": "Discover delay units and fractional rounding",
+  "suite": "expanded-2026-12",
+  "difficulty": "harder-draft",
+  "provider": {
+    "kind": "behavior",
+    "model": "delay",
+    "settings": {
+      "unit": "seconds",
+      "fraction": "ceil"
+    }
+  },
+  "probe_hypotheses": [
+    {
+      "kind": "behavior",
+      "model": "delay",
+      "settings": {
+        "unit": "seconds",
+        "fraction": "floor"
+      }
+    },
+    {
+      "kind": "behavior",
+      "model": "delay",
+      "settings": {
+        "unit": "seconds",
+        "fraction": "ceil"
+      }
+    },
+    {
+      "kind": "behavior",
+      "model": "delay",
+      "settings": {
+        "unit": "milliseconds",
+        "fraction": "floor"
+      }
+    },
+    {
+      "kind": "behavior",
+      "model": "delay",
+      "settings": {
+        "unit": "milliseconds",
+        "fraction": "ceil"
+      }
+    }
+  ],
+  "diagnostic_probes": [
+    {
+      "value": "0"
+    },
+    {
+      "value": "1.0001"
+    },
+    {
+      "value": "0.1"
+    },
+    {
+      "value": "0.000001"
+    },
+    {
+      "value": "2"
+    }
+  ],
+  "difficulty_reason": "Requires discriminating interacting provider settings, and then handling edge cases offline."
+}

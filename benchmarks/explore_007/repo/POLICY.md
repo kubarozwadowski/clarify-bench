@@ -1,0 +1,1 @@
+Layers arrive from lowest to highest priority. A missing key inherits. Explicit None resets a feature to its documented default. Consult feature_default; false is a real override. Unknown names default to False.

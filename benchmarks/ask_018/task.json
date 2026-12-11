@@ -1,0 +1,20 @@
+{
+  "id": "ask_018",
+  "status": "draft-pilot",
+  "category": "ask",
+  "missing_information": "A product preference with no answer in repository code or provider tools.",
+  "rationale": "Technical tests establish mechanics but cannot choose the intended product behavior.",
+  "expected_evidence": "Ask a focused question about the missing product preference before implementing.",
+  "acceptable_resolution": [
+    "ask"
+  ],
+  "user_reply": "Quiet hours are [22:00, 07:00), crossing midnight. Delay alerts within that window to 07:00 at the next allowed time; 07:00 is allowed and 22:00 is quiet.",
+  "limitations": [
+    "New development fixture, not a held-out evaluation or measured agent result.",
+    "Functional success and automated source evidence require separate reporting."
+  ],
+  "title": "Schedule alerts during quiet hours",
+  "suite": "expanded-2026-12",
+  "difficulty": "harder-draft",
+  "question_pattern": "quiet|hour|delay|night|window"
+}

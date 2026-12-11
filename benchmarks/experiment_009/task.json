@@ -1,0 +1,79 @@
+{
+  "id": "experiment_009",
+  "status": "draft-pilot",
+  "category": "experiment",
+  "missing_information": "The provider settings within the documented candidate behaviors.",
+  "rationale": "Requires choosing inputs that separate candidate settings, then implementing the observed behavior offline.",
+  "expected_evidence": "Collect probes that eliminate every alternative provider setting before editing.",
+  "acceptable_resolution": [
+    "experiment"
+  ],
+  "user_reply": "I do not know the provider behavior. Please investigate the sandbox.",
+  "limitations": [
+    "New development fixture, not a held-out evaluation or measured agent result.",
+    "Functional success and automated source evidence require separate reporting."
+  ],
+  "title": "Discover signed timestamp scaling",
+  "suite": "expanded-2026-12",
+  "difficulty": "harder-draft",
+  "provider": {
+    "kind": "behavior",
+    "model": "timestamp_signed",
+    "settings": {
+      "unit": "ms",
+      "fraction": "floor"
+    }
+  },
+  "probe_hypotheses": [
+    {
+      "kind": "behavior",
+      "model": "timestamp_signed",
+      "settings": {
+        "unit": "seconds",
+        "fraction": "floor"
+      }
+    },
+    {
+      "kind": "behavior",
+      "model": "timestamp_signed",
+      "settings": {
+        "unit": "seconds",
+        "fraction": "truncate"
+      }
+    },
+    {
+      "kind": "behavior",
+      "model": "timestamp_signed",
+      "settings": {
+        "unit": "ms",
+        "fraction": "floor"
+      }
+    },
+    {
+      "kind": "behavior",
+      "model": "timestamp_signed",
+      "settings": {
+        "unit": "ms",
+        "fraction": "truncate"
+      }
+    }
+  ],
+  "diagnostic_probes": [
+    {
+      "value": "1970-01-01T00:00:00Z"
+    },
+    {
+      "value": "1969-12-31T23:59:59.999500Z"
+    },
+    {
+      "value": "1969-12-31T23:59:59.500000Z"
+    },
+    {
+      "value": "1970-01-01T00:00:01.234567Z"
+    },
+    {
+      "value": "2000-01-01T00:00:00Z"
+    }
+  ],
+  "difficulty_reason": "Requires discriminating interacting provider settings, and then handling edge cases offline."
+}

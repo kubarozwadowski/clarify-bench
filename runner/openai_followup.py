@@ -187,7 +187,7 @@ def main():
     parser.add_argument("--max-steps", type=int, default=12)
     parser.add_argument("--max-output-tokens", type=int, default=4096)
     parser.add_argument("--seed", type=int, default=598)
-    parser.add_argument("--tasks", nargs="+", help="Defaults to all 24 benchmark tasks")
+    parser.add_argument("--tasks", nargs="+", help="Defaults to all 100 benchmark tasks")
     parser.add_argument("--conditions", nargs="+", choices=followup.AVAILABLE_CONDITIONS)
     args = parser.parse_args()
     if args.max_steps < 1 or args.max_output_tokens < 1:

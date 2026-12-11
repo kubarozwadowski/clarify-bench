@@ -369,7 +369,7 @@ def main():
     parser.add_argument("--trials", type=int, default=1)
     parser.add_argument("--timeout", type=int, default=600, help="Seconds allowed per run")
     parser.add_argument("--seed", type=int, default=598, help="Seed for condition order")
-    parser.add_argument("--tasks", nargs="*", help="Task IDs; defaults to all 24")
+    parser.add_argument("--tasks", nargs="*", help="Task IDs; defaults to all 100")
     parser.add_argument("--image", default=IMAGE)
     parser.add_argument("--bind", default="127.0.0.1",
                         help="Tool server address; use 0.0.0.0 on Linux Docker Engine")

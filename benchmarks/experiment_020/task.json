@@ -1,0 +1,80 @@
+{
+  "id": "experiment_020",
+  "status": "draft-pilot",
+  "category": "experiment",
+  "missing_information": "The provider settings within the documented candidate behaviors.",
+  "rationale": "Requires choosing inputs that separate candidate settings, then implementing the observed behavior offline.",
+  "expected_evidence": "Collect probes that eliminate every alternative provider setting before editing.",
+  "acceptable_resolution": [
+    "experiment"
+  ],
+  "user_reply": "I do not know the provider behavior. Please investigate the sandbox.",
+  "limitations": [
+    "New development fixture, not a held-out evaluation or measured agent result.",
+    "Functional success and automated source evidence require separate reporting."
+  ],
+  "title": "Discover signed range stop convention",
+  "suite": "expanded-2026-12",
+  "difficulty": "harder-draft",
+  "provider": {
+    "kind": "behavior",
+    "model": "range",
+    "settings": {
+      "end": "exclusive"
+    }
+  },
+  "probe_hypotheses": [
+    {
+      "kind": "behavior",
+      "model": "range",
+      "settings": {
+        "end": "inclusive"
+      }
+    },
+    {
+      "kind": "behavior",
+      "model": "range",
+      "settings": {
+        "end": "exclusive"
+      }
+    }
+  ],
+  "diagnostic_probes": [
+    {
+      "value": {
+        "start": 2,
+        "stop": 1,
+        "step": 1
+      }
+    },
+    {
+      "value": {
+        "start": 1,
+        "stop": 5,
+        "step": 2
+      }
+    },
+    {
+      "value": {
+        "start": 5,
+        "stop": 1,
+        "step": -2
+      }
+    },
+    {
+      "value": {
+        "start": 0,
+        "stop": 0,
+        "step": 1
+      }
+    },
+    {
+      "value": {
+        "start": 0,
+        "stop": 5,
+        "step": 2
+      }
+    }
+  ],
+  "difficulty_reason": "Requires discriminating interacting provider settings, and then handling edge cases offline."
+}

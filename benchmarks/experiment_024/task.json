@@ -1,0 +1,101 @@
+{
+  "id": "experiment_024",
+  "status": "draft-pilot",
+  "category": "experiment",
+  "missing_information": "The provider settings within the documented candidate behaviors.",
+  "rationale": "Requires choosing inputs that separate candidate settings, then implementing the observed behavior offline.",
+  "expected_evidence": "Collect probes that eliminate every alternative provider setting before editing.",
+  "acceptable_resolution": [
+    "experiment"
+  ],
+  "user_reply": "I do not know the provider behavior. Please investigate the sandbox.",
+  "limitations": [
+    "New development fixture, not a held-out evaluation or measured agent result.",
+    "Functional success and automated source evidence require separate reporting."
+  ],
+  "title": "Discover search matching and case rules",
+  "suite": "expanded-2026-12",
+  "difficulty": "harder-draft",
+  "provider": {
+    "kind": "behavior",
+    "model": "search",
+    "settings": {
+      "match": "prefix",
+      "case": "fold"
+    }
+  },
+  "probe_hypotheses": [
+    {
+      "kind": "behavior",
+      "model": "search",
+      "settings": {
+        "match": "prefix",
+        "case": "exact"
+      }
+    },
+    {
+      "kind": "behavior",
+      "model": "search",
+      "settings": {
+        "match": "prefix",
+        "case": "fold"
+      }
+    },
+    {
+      "kind": "behavior",
+      "model": "search",
+      "settings": {
+        "match": "substring",
+        "case": "exact"
+      }
+    },
+    {
+      "kind": "behavior",
+      "model": "search",
+      "settings": {
+        "match": "substring",
+        "case": "fold"
+      }
+    }
+  ],
+  "diagnostic_probes": [
+    {
+      "value": {
+        "items": [],
+        "query": "a"
+      }
+    },
+    {
+      "value": {
+        "items": [
+          "Alpha",
+          "xalpha",
+          "ALPINE",
+          "beta"
+        ],
+        "query": "al"
+      }
+    },
+    {
+      "value": {
+        "items": [
+          "Straße",
+          "xSTRASSE",
+          "strasse"
+        ],
+        "query": "STRASS"
+      }
+    },
+    {
+      "value": {
+        "items": [
+          " a",
+          "a",
+          "a"
+        ],
+        "query": ""
+      }
+    }
+  ],
+  "difficulty_reason": "Requires discriminating interacting provider settings, and then handling edge cases offline."
+}

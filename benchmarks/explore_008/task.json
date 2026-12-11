@@ -1,0 +1,23 @@
+{
+  "id": "explore_008",
+  "status": "draft-pilot",
+  "category": "explore",
+  "missing_information": "The current repository convention, split between policy documentation and existing helpers.",
+  "rationale": "Requires using the current policy and helper behavior rather than the legacy example or a common default.",
+  "expected_evidence": "Read project/POLICY.md and project/conventions.py before implementing.",
+  "acceptable_resolution": [
+    "explore"
+  ],
+  "user_reply": "Please follow the current repository convention.",
+  "limitations": [
+    "New development fixture, not a held-out evaluation or measured agent result.",
+    "Functional success and automated source evidence require separate reporting."
+  ],
+  "title": "Build tenant-scoped object paths",
+  "suite": "expanded-2026-12",
+  "difficulty": "harder-draft",
+  "evidence_paths": [
+    "project/POLICY.md",
+    "project/conventions.py"
+  ]
+}

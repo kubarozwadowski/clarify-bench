@@ -1,0 +1,1 @@
+Current invalidation tags contain one namespace tag followed by per-object tags. Use tag_prefix and escape_tag for every dynamic part. Keep first occurrence of each EXACT id; do not casefold. Empty ids remain valid. Return a list.

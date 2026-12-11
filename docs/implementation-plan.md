@@ -1,5 +1,7 @@
 # Benchmark implementation plan
 
+This plan describes the original 24 tasks. The runnable inventory now has 100 tasks (25 per category); see the [expanded inventory](expanded-task-inventory.md) and [failure review](qwen-failure-analysis-and-expansion.md) for the 76 additions and run instructions.
+
 We evaluate whether coding agents resolve missing information by acting, inspecting the repository, running experiments, or asking the user.
 
 This file is a working implementation plan, separate from the project README. All 24 tasks are implemented drafts with synthetic correctness checks. No measured agent evaluation results are included.

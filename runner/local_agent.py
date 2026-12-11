@@ -172,7 +172,7 @@ def main():
     parser.add_argument("--max-steps", type=int, default=16)
     parser.add_argument("--timeout", type=int, default=180)
     parser.add_argument("--seed", type=int, default=598)
-    parser.add_argument("--tasks", nargs="*", help="Task IDs; defaults to all 24")
+    parser.add_argument("--tasks", nargs="*", help="Task IDs; defaults to all 100")
     parser.add_argument("--conditions", nargs="+", choices=(*study.CONDITIONS, "evidence_policy"),
                         help="Prompt setups; defaults to the three original conditions")
     args = parser.parse_args()

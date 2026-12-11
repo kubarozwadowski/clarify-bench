@@ -41,6 +41,7 @@ The follow-up also reuses the original 24 tasks and the same local model. Prompt
 - New group: `runs/qwen3-revised-policy-20261128/` (ignored working files) or its log archive in `results/`.
 - Exact revised wording and instruction hash: `manifest.json` in that group.
 - Counts and baseline comparison: `summary.json` in that group.
+- Each `overall` and `by_category` entry includes `functional_failures` and `source_evidence_failures` counts, plus `functional_failed_tasks` and `source_evidence_failed_tasks` lists of task IDs. These fields also appear under each original condition in `comparison`. The lists are separate: a task can fail either check or both. Counts refer to runs; task ID lists contain each task once.
 - Individual runs: `agent_results.json` and each run's `control/agent_trace.jsonl` and grade.
 - Run command: `python3 runner/qwen_revised.py --group runs/qwen3-revised-policy-20261128 --baseline runs/local-qwen3-14b-neutral-20261120`.
 

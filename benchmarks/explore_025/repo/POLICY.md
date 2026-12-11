@@ -1,0 +1,1 @@
+Search only rows whose tenant matches and visible_document returns True. Compare normalize_search(query) as a substring of normalize_search(title). Return matching ids in ascending order. Empty normalized query matches every eligible row.

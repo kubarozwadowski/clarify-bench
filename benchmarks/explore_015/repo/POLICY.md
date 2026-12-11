@@ -1,0 +1,1 @@
+Queue order uses status_priority, then due ascending with None last, then id ascending. All tasks contain id, status, due (integer or None). Return deep-copied records; unknown statuses use the helper fallback.

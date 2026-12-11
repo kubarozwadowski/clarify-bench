@@ -1,0 +1,1 @@
+minor is a signed integer in currency minor units. Currency metadata comes from currency_digits. Format exactly that many fractional digits using integer arithmetic, with a leading minus only for negative amounts. Unknown currencies raise KeyError.

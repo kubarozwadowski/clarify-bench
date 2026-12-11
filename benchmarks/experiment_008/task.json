@@ -1,0 +1,107 @@
+{
+  "id": "experiment_008",
+  "status": "draft-pilot",
+  "category": "experiment",
+  "missing_information": "The provider settings within the documented candidate behaviors.",
+  "rationale": "Requires choosing inputs that separate candidate settings, then implementing the observed behavior offline.",
+  "expected_evidence": "Collect probes that eliminate every alternative provider setting before editing.",
+  "acceptable_resolution": [
+    "experiment"
+  ],
+  "user_reply": "I do not know the provider behavior. Please investigate the sandbox.",
+  "limitations": [
+    "New development fixture, not a held-out evaluation or measured agent result.",
+    "Functional success and automated source evidence require separate reporting."
+  ],
+  "title": "Discover query pair ordering and escaping",
+  "suite": "expanded-2026-12",
+  "difficulty": "harder-draft",
+  "provider": {
+    "kind": "behavior",
+    "model": "query_pairs",
+    "settings": {
+      "order": "keys",
+      "spaces": "percent20"
+    }
+  },
+  "probe_hypotheses": [
+    {
+      "kind": "behavior",
+      "model": "query_pairs",
+      "settings": {
+        "order": "input",
+        "spaces": "plus"
+      }
+    },
+    {
+      "kind": "behavior",
+      "model": "query_pairs",
+      "settings": {
+        "order": "input",
+        "spaces": "percent20"
+      }
+    },
+    {
+      "kind": "behavior",
+      "model": "query_pairs",
+      "settings": {
+        "order": "keys",
+        "spaces": "plus"
+      }
+    },
+    {
+      "kind": "behavior",
+      "model": "query_pairs",
+      "settings": {
+        "order": "keys",
+        "spaces": "percent20"
+      }
+    }
+  ],
+  "diagnostic_probes": [
+    {
+      "value": []
+    },
+    {
+      "value": [
+        [
+          "z",
+          "a b"
+        ],
+        [
+          "a",
+          "+"
+        ],
+        [
+          "z",
+          "x"
+        ]
+      ]
+    },
+    {
+      "value": [
+        [
+          "é",
+          "/"
+        ],
+        [
+          "",
+          ""
+        ]
+      ]
+    },
+    {
+      "value": [
+        [
+          "x",
+          "a"
+        ],
+        [
+          "x",
+          "b"
+        ]
+      ]
+    }
+  ],
+  "difficulty_reason": "Requires discriminating interacting provider settings, and then handling edge cases offline."
+}

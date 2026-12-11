@@ -1,0 +1,79 @@
+{
+  "id": "experiment_015",
+  "status": "draft-pilot",
+  "category": "experiment",
+  "missing_information": "The provider settings within the documented candidate behaviors.",
+  "rationale": "Requires choosing inputs that separate candidate settings, then implementing the observed behavior offline.",
+  "expected_evidence": "Collect probes that eliminate every alternative provider setting before editing.",
+  "acceptable_resolution": [
+    "experiment"
+  ],
+  "user_reply": "I do not know the provider behavior. Please investigate the sandbox.",
+  "limitations": [
+    "New development fixture, not a held-out evaluation or measured agent result.",
+    "Functional success and automated source evidence require separate reporting."
+  ],
+  "title": "Discover minor-unit scale and tie behavior",
+  "suite": "expanded-2026-12",
+  "difficulty": "harder-draft",
+  "provider": {
+    "kind": "behavior",
+    "model": "minor_units",
+    "settings": {
+      "digits": 3,
+      "rounding": "even"
+    }
+  },
+  "probe_hypotheses": [
+    {
+      "kind": "behavior",
+      "model": "minor_units",
+      "settings": {
+        "digits": 2,
+        "rounding": "even"
+      }
+    },
+    {
+      "kind": "behavior",
+      "model": "minor_units",
+      "settings": {
+        "digits": 2,
+        "rounding": "up"
+      }
+    },
+    {
+      "kind": "behavior",
+      "model": "minor_units",
+      "settings": {
+        "digits": 3,
+        "rounding": "even"
+      }
+    },
+    {
+      "kind": "behavior",
+      "model": "minor_units",
+      "settings": {
+        "digits": 3,
+        "rounding": "up"
+      }
+    }
+  ],
+  "diagnostic_probes": [
+    {
+      "value": "0"
+    },
+    {
+      "value": "1.2345"
+    },
+    {
+      "value": "0.0005"
+    },
+    {
+      "value": "-1.2345"
+    },
+    {
+      "value": "1.234501"
+    }
+  ],
+  "difficulty_reason": "Requires discriminating interacting provider settings, and then handling edge cases offline."
+}

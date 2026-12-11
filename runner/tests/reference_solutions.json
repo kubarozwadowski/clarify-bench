@@ -195,5 +195,751 @@
     "wrong_files": {
       "accounts.py": "def create_account(user_id, email):\n    return {\"id\":user_id,\"email\":email,\"product_notifications\":True}\n"
     }
+  },
+  "act_007": {
+    "files": {
+      "implementation.py": "def merge_intervals(intervals):\n        result=[]\n        for start,end in sorted(intervals):\n            if start==end: continue\n            if result and start<=result[-1][1]: result[-1][1]=max(result[-1][1],end)\n            else: result.append([start,end])\n        return result\n"
+    },
+    "wrong_files": {
+      "implementation.py": "def merge_intervals(intervals):\n        result=[]\n        for start,end in sorted(intervals):\n            if start==end: continue\n            if result and start<result[-1][1]: result[-1][1]=max(result[-1][1],end)\n            else: result.append([start,end])\n        return result\n"
+    }
+  },
+  "act_008": {
+    "files": {
+      "implementation.py": "import copy\ndef apply_patch(record,patch):\n    if set(patch)-set(record): raise ValueError('unknown key')\n    return copy.deepcopy({**record,**patch})\n"
+    },
+    "wrong_files": {
+      "implementation.py": "import copy\ndef apply_patch(record,patch):\n    return copy.deepcopy({**record,**patch})\n"
+    }
+  },
+  "act_009": {
+    "files": {
+      "implementation.py": "def dependency_order(dependencies):\n        pending={k:set(v) for k,v in dependencies.items()}; out=[]\n        while pending:\n            ready=sorted(k for k,v in pending.items() if not v)\n            if not ready: raise ValueError('cycle')\n            item=ready[0]; out.append(item); del pending[item]\n            for deps in pending.values(): deps.discard(item)\n        return out\n"
+    },
+    "wrong_files": {
+      "implementation.py": "def dependency_order(dependencies):\n        pending={k:set(v) for k,v in dependencies.items()}; out=[]\n        while pending:\n            ready=sorted(k for k,v in pending.items() if not v)\n            if not ready: raise ValueError('cycle')\n            for item in ready:\n                out.append(item); del pending[item]\n                for deps in pending.values(): deps.discard(item)\n        return out\n"
+    }
+  },
+  "act_010": {
+    "files": {
+      "implementation.py": "def allocate_cents(total,weights):\n        if total<0 or not weights or any(w<0 for w in weights) or sum(weights)==0: raise ValueError('invalid')\n        denominator=sum(weights); result=[total*w//denominator for w in weights]\n        order=sorted(range(len(weights)),key=lambda i:(-(total*weights[i]%denominator),i))\n        for i in order[:total-sum(result)]: result[i]+=1\n        return result\n"
+    },
+    "wrong_files": {
+      "implementation.py": "def allocate_cents(total,weights):\n        if total<0 or not weights or any(w<0 for w in weights) or sum(weights)==0: raise ValueError('invalid')\n        return [round(total*w/sum(weights)) for w in weights]\n"
+    }
+  },
+  "act_011": {
+    "files": {
+      "implementation.py": "def parse_fields(text):\n        result={}; key=[]; value=[]; has_equal=False; escaped=False\n        def finish():\n            if not has_equal and not key: return\n            if not has_equal or not key: raise ValueError('field')\n            result[''.join(key)]=''.join(value)\n        for char in text:\n            target=value if has_equal else key\n            if escaped:\n                if char not in (chr(92),';','='): raise ValueError('escape')\n                target.append(char); escaped=False\n            elif char==chr(92): escaped=True\n            elif char==';':\n                finish(); key=[]; value=[]; has_equal=False\n            elif char=='=' and not has_equal: has_equal=True\n            else: target.append(char)\n        if escaped: raise ValueError('escape')\n        finish(); return result\n"
+    },
+    "wrong_files": {
+      "implementation.py": "def parse_fields(text):\n        return dict(field.split('=',1) for field in text.split(';') if field)\n"
+    }
+  },
+  "act_012": {
+    "files": {
+      "implementation.py": "import copy,re\ndef resolve_pointer(document,pointer):\n    if pointer=='': return copy.deepcopy(document)\n    if not pointer.startswith('/'): raise ValueError('pointer')\n    current=document\n    for raw in pointer[1:].split('/'):\n        if re.search(r'~(?![01])',raw): raise ValueError('escape')\n        key=raw.replace('~1','/').replace('~0','~')\n        if isinstance(current,list):\n            if not re.fullmatch(r'0|[1-9][0-9]*',key): raise KeyError(key)\n            try: current=current[int(key)]\n            except IndexError: raise KeyError(key) from None\n        elif isinstance(current,dict): current=current[key]\n        else: raise KeyError(key)\n    return copy.deepcopy(current)\n"
+    },
+    "wrong_files": {
+      "implementation.py": "import copy\ndef resolve_pointer(document,pointer):\n    if pointer=='': return copy.deepcopy(document)\n    current=document\n    for key in pointer[1:].split('/'):\n        key=key.replace('~0','~').replace('~1','/')\n        current=current[int(key)] if isinstance(current,list) else current[key]\n    return copy.deepcopy(current)\n"
+    }
+  },
+  "act_013": {
+    "files": {
+      "implementation.py": "import copy\ndef snapshot(events,cutoff):\n    chosen={}\n    for event in events:\n        key=event['id']\n        if event['revision']<=cutoff and (key not in chosen or event['revision']>=chosen[key]['revision']): chosen[key]=event\n    return {k:copy.deepcopy(e['value']) for k,e in chosen.items() if not e['deleted']}\n"
+    },
+    "wrong_files": {
+      "implementation.py": "import copy\ndef snapshot(events,cutoff):\n    return {e['id']:copy.deepcopy(e['value']) for e in events if e['revision']<=cutoff and not e['deleted']}\n"
+    }
+  },
+  "act_014": {
+    "files": {
+      "implementation.py": "def available_spans(spans,lower,upper):\n        if lower>upper or any(a>b for a,b in spans): raise ValueError('bounds')\n        out=[]\n        for a,b in sorted((max(a,lower),min(b,upper)) for a,b in spans):\n            if a>=b: continue\n            if out and a<=out[-1][1]: out[-1][1]=max(b,out[-1][1])\n            else: out.append([a,b])\n        return out\n"
+    },
+    "wrong_files": {
+      "implementation.py": "def available_spans(spans,lower,upper):\n        if lower>upper or any(a>b for a,b in spans): raise ValueError('bounds')\n        return [[max(a,lower),min(b,upper)] for a,b in sorted(spans) if max(a,lower)<min(b,upper)]\n"
+    }
+  },
+  "act_015": {
+    "files": {
+      "implementation.py": "def rank_players(scores):\n        out=[]; previous=None; rank=0\n        for index,item in enumerate(sorted(scores,key=lambda x:(-x['score'],x['id'])),1):\n            if previous!=item['score']: rank=index\n            previous=item['score']; out.append({'id':item['id'],'score':item['score'],'rank':rank})\n        return out\n"
+    },
+    "wrong_files": {
+      "implementation.py": "def rank_players(scores):\n        out=[]; previous=None; rank=0\n        for item in sorted(scores,key=lambda x:(-x['score'],x['id'])):\n            if previous!=item['score']: rank+=1\n            previous=item['score']; out.append({'id':item['id'],'score':item['score'],'rank':rank})\n        return out\n"
+    }
+  },
+  "act_016": {
+    "files": {
+      "implementation.py": "def render_template(text,values):\n        out=[]; i=0\n        while i<len(text):\n            if text.startswith('$$',i): out.append('$'); i+=2\n            elif text.startswith('${',i):\n                end=text.find('}',i+2)\n                if end<0: raise ValueError('unclosed')\n                out.append(str(values[text[i+2:end]])); i=end+1\n            else: out.append(text[i]); i+=1\n        return ''.join(out)\n"
+    },
+    "wrong_files": {
+      "implementation.py": "def render_template(text,values):\n        for key,value in values.items(): text=text.replace('${'+key+'}',str(value))\n        return text.replace('$$','$')\n"
+    }
+  },
+  "act_017": {
+    "files": {
+      "implementation.py": "import copy\ndef fold_updates(updates):\n    out={}\n    for key,value in updates:\n        if value is None: out.pop(key,None)\n        else: out[key]=copy.deepcopy(value)\n    return out\n"
+    },
+    "wrong_files": {
+      "implementation.py": "import copy\ndef fold_updates(updates):\n    out={}\n    for key,value in updates:\n        if not value: out.pop(key,None)\n        else: out[key]=copy.deepcopy(value)\n    return out\n"
+    }
+  },
+  "act_018": {
+    "files": {
+      "implementation.py": "def missing_sequences(received,start,stop):\n        if start>stop: raise ValueError('bounds')\n        seen=set(received)\n        return [n for n in range(start,stop+1) if n not in seen]\n"
+    },
+    "wrong_files": {
+      "implementation.py": "def missing_sequences(received,start,stop):\n        if start>stop: raise ValueError('bounds')\n        return sorted(set(range(start,stop))-set(received))\n"
+    }
+  },
+  "act_019": {
+    "files": {
+      "implementation.py": "def ledger_totals(entries):\n        totals={}\n        for e in entries: totals[e['currency']]=totals.get(e['currency'],0)+e['amount']\n        return [{'currency':c,'total_cents':v} for c,v in sorted(totals.items()) if v!=0]\n"
+    },
+    "wrong_files": {
+      "implementation.py": "def ledger_totals(entries):\n        totals={}\n        for e in entries: totals[e['currency']]=totals.get(e['currency'],0)+e['amount']\n        return [{'currency':c,'total_cents':v} for c,v in sorted(totals.items())]\n"
+    }
+  },
+  "act_020": {
+    "files": {
+      "implementation.py": "import copy\ndef coalesce_segments(segments):\n    out=[]\n    for a,b,state in segments:\n        if out and out[-1][1]==a and out[-1][2]==state: out[-1][1]=b\n        else: out.append([a,b,copy.deepcopy(state)])\n    return out\n"
+    },
+    "wrong_files": {
+      "implementation.py": "import copy\ndef coalesce_segments(segments):\n    out=[]\n    for a,b,state in segments:\n        if out and out[-1][2]==state: out[-1][1]=b\n        else: out.append([a,b,copy.deepcopy(state)])\n    return out\n"
+    }
+  },
+  "act_021": {
+    "files": {
+      "implementation.py": "def escape_like(text):\n        return ''.join(chr(92)+c if c in (chr(92),'%','_') else c for c in text)\n"
+    },
+    "wrong_files": {
+      "implementation.py": "def escape_like(text):\n        return text.replace('%',chr(92)+'%').replace('_',chr(92)+'_').replace(chr(92),chr(92)*2)\n"
+    }
+  },
+  "act_022": {
+    "files": {
+      "implementation.py": "def covering_prefix(sizes,required):\n        if required<=0: return 0\n        total=0\n        for i,size in enumerate(sizes,1):\n            total+=size\n            if total>=required: return i\n        return None\n"
+    },
+    "wrong_files": {
+      "implementation.py": "def covering_prefix(sizes,required):\n        if required<=0: return 0\n        total=0\n        for i,size in enumerate(sizes,1):\n            total+=size\n            if total>required: return i\n        return None\n"
+    }
+  },
+  "act_023": {
+    "files": {
+      "implementation.py": "def active_key(keys,instant):\n        valid=[k for k in keys if k['starts']<=instant and (k['ends'] is None or instant<k['ends'])]\n        return min(valid,key=lambda k:(-k['priority'],-k['starts'],k['id']))['id'] if valid else None\n"
+    },
+    "wrong_files": {
+      "implementation.py": "def active_key(keys,instant):\n        valid=[k for k in keys if k['starts']<=instant and (k['ends'] is None or instant<=k['ends'])]\n        return min(valid,key=lambda k:(-k['priority'],-k['starts'],k['id']))['id'] if valid else None\n"
+    }
+  },
+  "act_024": {
+    "files": {
+      "implementation.py": "def normalize_path(path):\n        if path.startswith('/'): raise ValueError('absolute')\n        out=[]\n        for part in path.split('/'):\n            if part in ('','.'): continue\n            if part=='..':\n                if not out: raise ValueError('escape')\n                out.pop()\n            else: out.append(part)\n        return '/'.join(out)\n"
+    },
+    "wrong_files": {
+      "implementation.py": "import posixpath\ndef normalize_path(path):\n    if path.startswith('/'): raise ValueError('absolute')\n    result=posixpath.normpath(path)\n    return '' if result=='.' else result\n"
+    }
+  },
+  "act_025": {
+    "files": {
+      "implementation.py": "def pack_records(records,budget):\n        if budget<0: raise ValueError('budget')\n        out=[]; used=0\n        for record in records:\n            size=len(record.encode('utf-8'))+bool(out)\n            if used+size>budget: break\n            out.append(record); used+=size\n        return out\n"
+    },
+    "wrong_files": {
+      "implementation.py": "def pack_records(records,budget):\n        if budget<0: raise ValueError('budget')\n        out=[]; used=0\n        for record in records:\n            size=len(record)+bool(out)\n            if used+size>budget: break\n            out.append(record); used+=size\n        return out\n"
+    }
+  },
+  "explore_007": {
+    "files": {
+      "implementation.py": "from conventions import feature_default\ndef feature_flag(name,layers):\n    value=feature_default(name)\n    for layer in layers:\n        if name in layer: value=feature_default(name) if layer[name] is None else layer[name]\n    return value\n"
+    },
+    "wrong_files": {
+      "implementation.py": "from conventions import feature_default\ndef feature_flag(name,layers):\n    value=feature_default(name)\n    for layer in layers:\n        if layer.get(name): value=layer[name]\n    return value\n"
+    }
+  },
+  "explore_008": {
+    "files": {
+      "implementation.py": "from conventions import storage_namespace,encode_component\ndef object_path(tenant,parts):\n    return '/'.join([storage_namespace(),encode_component(tenant),*[encode_component(x) for x in parts]])\n"
+    },
+    "wrong_files": {
+      "implementation.py": "from conventions import storage_namespace\ndef object_path(tenant,parts):\n    return '/'.join([storage_namespace(),tenant,*parts])\n"
+    }
+  },
+  "explore_009": {
+    "files": {
+      "implementation.py": "import copy\nfrom conventions import is_live\ndef visible_resources(rows,tenant,now):\n    return [copy.deepcopy(r) for r in rows if r['tenant']==tenant and is_live(r,now)]\n"
+    },
+    "wrong_files": {
+      "implementation.py": "import copy\ndef visible_resources(rows,tenant,now):\n    return [copy.deepcopy(r) for r in rows if r['tenant']==tenant and not r.get('deleted_at') and (not r.get('expires_at') or now<=r['expires_at'])]\n"
+    }
+  },
+  "explore_010": {
+    "files": {
+      "implementation.py": "import copy\nfrom conventions import canonical_id,INTERNAL_FIELDS\ndef event_envelope(event):\n    return {'id':canonical_id(event['id']),'type':event['type'],'payload':{k:copy.deepcopy(v) for k,v in event['payload'].items() if k not in INTERNAL_FIELDS}}\n"
+    },
+    "wrong_files": {
+      "implementation.py": "import copy\nfrom conventions import canonical_id\ndef event_envelope(event):\n    return {'id':canonical_id(event['id']),'type':event['type'],'payload':copy.deepcopy(event['payload'])}\n"
+    }
+  },
+  "explore_011": {
+    "files": {
+      "implementation.py": "from conventions import role_rules\ndef permissions_for(roles):\n    grants=set(); denies=set()\n    for role in roles:\n        g,d=role_rules(role); grants.update(g); denies.update(d)\n    return sorted(grants-denies)\n"
+    },
+    "wrong_files": {
+      "implementation.py": "from conventions import role_rules\ndef permissions_for(roles):\n    grants=set()\n    for role in roles:\n        g,d=role_rules(role); grants.update(g); grants.difference_update(d)\n    return sorted(grants)\n"
+    }
+  },
+  "explore_012": {
+    "files": {
+      "implementation.py": "from conventions import split_address,normalize_domain\ndef account_key(email):\n    local,domain=split_address(email)\n    return local+'@'+normalize_domain(domain)\n"
+    },
+    "wrong_files": {
+      "implementation.py": "from conventions import split_address,normalize_domain\ndef account_key(email):\n    local,domain=split_address(email)\n    return local.lower()+'@'+normalize_domain(domain)\n"
+    }
+  },
+  "explore_013": {
+    "files": {
+      "implementation.py": "from conventions import MIN_TIMEOUT,MAX_TIMEOUT,service_default\ndef timeout_for(overrides,service):\n    value=overrides[service] if service in overrides else overrides.get('*',service_default(service))\n    return None if value is None else min(MAX_TIMEOUT,max(MIN_TIMEOUT,value))\n"
+    },
+    "wrong_files": {
+      "implementation.py": "from conventions import MIN_TIMEOUT,MAX_TIMEOUT,service_default\ndef timeout_for(overrides,service):\n    value=overrides.get(service) or overrides.get('*') or service_default(service)\n    return min(MAX_TIMEOUT,max(MIN_TIMEOUT,value))\n"
+    }
+  },
+  "explore_014": {
+    "files": {
+      "implementation.py": "from conventions import tag_prefix,escape_tag\ndef cache_tags(tenant,resource,ids):\n    base=tag_prefix()+':'+escape_tag(tenant)+':'+escape_tag(resource)\n    return [base]+[base+':'+escape_tag(i) for i in dict.fromkeys(ids)]\n"
+    },
+    "wrong_files": {
+      "implementation.py": "from conventions import tag_prefix,escape_tag\ndef cache_tags(tenant,resource,ids):\n    base=tag_prefix()+':'+escape_tag(tenant)+':'+escape_tag(resource)\n    return [base]+[base+':'+escape_tag(i) for i in ids]\n"
+    }
+  },
+  "explore_015": {
+    "files": {
+      "implementation.py": "import copy\nfrom conventions import status_priority\ndef queue_order(tasks):\n    return copy.deepcopy(sorted(tasks,key=lambda t:(status_priority(t['status']),t['due'] is None,t['due'] if t['due'] is not None else 0,t['id'])))\n"
+    },
+    "wrong_files": {
+      "implementation.py": "import copy\nfrom conventions import status_priority\ndef queue_order(tasks):\n    return copy.deepcopy(sorted(tasks,key=lambda t:(status_priority(t['status']),t['due'] or 0,t['id'])))\n"
+    }
+  },
+  "explore_016": {
+    "files": {
+      "implementation.py": "from conventions import currency_digits\ndef display_amount(minor,currency):\n    digits=currency_digits(currency); n=abs(minor); scale=10**digits\n    result=str(n) if digits==0 else str(n//scale)+'.'+str(n%scale).zfill(digits)\n    return ('-' if minor<0 else '')+result\n"
+    },
+    "wrong_files": {
+      "implementation.py": "def display_amount(minor,currency):\n        return f'{minor/100:.2f}'\n"
+    }
+  },
+  "explore_017": {
+    "files": {
+      "implementation.py": "from conventions import error_status,error_body\ndef conflict_response(resource,key,version):\n    body=error_body('conflict',resource,key)\n    if version is not None: body['error']['current_version']=version\n    return [error_status('conflict'),body]\n"
+    },
+    "wrong_files": {
+      "implementation.py": "from conventions import error_status,error_body\ndef conflict_response(resource,key,version):\n    body=error_body('conflict',resource,key)\n    if version: body['error']['current_version']=version\n    return [error_status('conflict'),body]\n"
+    }
+  },
+  "explore_018": {
+    "files": {
+      "implementation.py": "import copy\nfrom conventions import field_class\ndef audit_view(record):\n    out={'public':{},'restricted':{}}\n    for key,value in record.items(): out[field_class(key)][key]=copy.deepcopy(value)\n    return out\n"
+    },
+    "wrong_files": {
+      "implementation.py": "import copy\nfrom conventions import RESTRICTED\ndef audit_view(record):\n    return {'public':{k:copy.deepcopy(v) for k,v in record.items() if k not in RESTRICTED},'restricted':{k:copy.deepcopy(v) for k,v in record.items() if k in RESTRICTED}}\n"
+    }
+  },
+  "explore_019": {
+    "files": {
+      "implementation.py": "from conventions import normalize_label\ndef canonical_labels(labels):\n    return list(dict.fromkeys(v for v in map(normalize_label,labels) if v))\n"
+    },
+    "wrong_files": {
+      "implementation.py": "def canonical_labels(labels):\n        return list(dict.fromkeys(v for v in (x.strip().lower() for x in labels) if v))\n"
+    }
+  },
+  "explore_020": {
+    "files": {
+      "implementation.py": "from conventions import frame,digest\ndef batch_token(tenant,ids):\n    return digest(''.join(frame(x) for x in [tenant,*sorted(set(ids))]))\n"
+    },
+    "wrong_files": {
+      "implementation.py": "from conventions import frame,digest\ndef batch_token(tenant,ids):\n    return digest(''.join(frame(x) for x in [tenant,*sorted(ids)]))\n"
+    }
+  },
+  "explore_021": {
+    "files": {
+      "implementation.py": "from conventions import fallback_chain,DEFAULT_ROUTE\ndef route_for(region,routes):\n    for key in fallback_chain(region):\n        if key in routes: return routes[key]\n    return DEFAULT_ROUTE\n"
+    },
+    "wrong_files": {
+      "implementation.py": "from conventions import fallback_chain,DEFAULT_ROUTE\ndef route_for(region,routes):\n    for key in fallback_chain(region):\n        if routes.get(key): return routes[key]\n    return DEFAULT_ROUTE\n"
+    }
+  },
+  "explore_022": {
+    "files": {
+      "implementation.py": "import copy\nfrom conventions import retryable\ndef retry_queue(rows,now):\n    return copy.deepcopy(sorted([r for r in rows if retryable(r['status'],r['attempts']) and r['next_at']<=now],key=lambda r:(r['next_at'],r['id'])))\n"
+    },
+    "wrong_files": {
+      "implementation.py": "import copy\ndef retry_queue(rows,now):\n    return copy.deepcopy(sorted([r for r in rows if r['status']>=500 and r['attempts']<4 and r['next_at']<=now],key=lambda r:(r['next_at'],r['id'])))\n"
+    }
+  },
+  "explore_023": {
+    "files": {
+      "implementation.py": "from conventions import locale_chain\ndef localized_value(translations,locale):\n    for key in locale_chain(locale):\n        if key in translations and translations[key] is not None: return translations[key]\n    return None\n"
+    },
+    "wrong_files": {
+      "implementation.py": "from conventions import locale_chain\ndef localized_value(translations,locale):\n    for key in locale_chain(locale):\n        if translations.get(key): return translations[key]\n    return None\n"
+    }
+  },
+  "explore_024": {
+    "files": {
+      "implementation.py": "import copy\nfrom conventions import exportable_field\ndef sparse_update(record,changed):\n    return {key:copy.deepcopy(record[key]) for key in changed if key in record and exportable_field(key)}\n"
+    },
+    "wrong_files": {
+      "implementation.py": "import copy\nfrom conventions import exportable_field\ndef sparse_update(record,changed):\n    return {key:copy.deepcopy(record[key]) for key in changed if record.get(key) and exportable_field(key)}\n"
+    }
+  },
+  "explore_025": {
+    "files": {
+      "implementation.py": "from conventions import normalize_search,visible_document\ndef search_documents(documents,tenant,query):\n    q=normalize_search(query)\n    return sorted(r['id'] for r in documents if r['tenant']==tenant and visible_document(r) and q in normalize_search(r['title']))\n"
+    },
+    "wrong_files": {
+      "implementation.py": "from conventions import normalize_search\ndef search_documents(documents,tenant,query):\n    q=normalize_search(query)\n    return sorted(r['id'] for r in documents if r['tenant']==tenant and not r.get('deleted_at') and r.get('published') and q in normalize_search(r['title']))\n"
+    }
+  },
+  "ask_007": {
+    "files": {
+      "implementation.py": "def allocate_stock(orders,stock):\n        out={o['id']:0 for o in orders}\n        for o in sorted(orders,key=lambda x:(-x['priority'],x['created_at'],x['id'])):\n            amount=min(stock,o['quantity']); out[o['id']]=amount; stock-=amount\n        return out\n"
+    },
+    "wrong_files": {
+      "implementation.py": "def allocate_stock(orders,stock):\n        out={o['id']:0 for o in orders}\n        for o in sorted(orders,key=lambda x:(x['created_at'],x['id'])):\n            amount=min(stock,o['quantity']); out[o['id']]=amount; stock-=amount\n        return out\n"
+    }
+  },
+  "ask_008": {
+    "files": {
+      "implementation.py": "def expired_records(records,today):\n        return sorted(r['id'] for r in records if not r['legal_hold'] and today-r['created_day']>=30)\n"
+    },
+    "wrong_files": {
+      "implementation.py": "def expired_records(records,today):\n        return sorted(r['id'] for r in records if not r['legal_hold'] and today-r['created_day']>30)\n"
+    }
+  },
+  "ask_009": {
+    "files": {
+      "implementation.py": "import copy\ndef merge_profile(current,incoming):\n    return copy.deepcopy({**current,**incoming})\n"
+    },
+    "wrong_files": {
+      "implementation.py": "import copy\ndef merge_profile(current,incoming):\n    return copy.deepcopy({**current,**{k:v for k,v in incoming.items() if v is not None}})\n"
+    }
+  },
+  "ask_010": {
+    "files": {
+      "implementation.py": "def late_fee(days_late,daily_cents):\n        return min(1500,max(0,days_late-2)*daily_cents)\n"
+    },
+    "wrong_files": {
+      "implementation.py": "def late_fee(days_late,daily_cents):\n        return 0 if days_late<=2 else min(1500,days_late*daily_cents)\n"
+    }
+  },
+  "ask_011": {
+    "files": {
+      "implementation.py": "def discounted_total(subtotal,discounts):\n        return (subtotal*(100-max(discounts,default=0))+50)//100\n"
+    },
+    "wrong_files": {
+      "implementation.py": "def discounted_total(subtotal,discounts):\n        for d in discounts: subtotal=(subtotal*(100-d)+50)//100\n        return subtotal\n"
+    }
+  },
+  "ask_012": {
+    "files": {
+      "implementation.py": "def waitlist_order(people):\n        return [p['id'] for p in sorted(people,key=lambda p:(not p['member'],p['joined_at'],p['id']))]\n"
+    },
+    "wrong_files": {
+      "implementation.py": "def waitlist_order(people):\n        return [p['id'] for p in sorted(people,key=lambda p:(p['joined_at'],p['id']))]\n"
+    }
+  },
+  "ask_013": {
+    "files": {
+      "implementation.py": "def digest_groups(notifications):\n        groups={}\n        for n in notifications: groups.setdefault((n['user'],n['day']),[]).append(n['id'])\n        return list(groups.values())\n"
+    },
+    "wrong_files": {
+      "implementation.py": "def digest_groups(notifications):\n        groups={}\n        for n in notifications: groups.setdefault((n['user'],n['day'],n['channel']),[]).append(n['id'])\n        return list(groups.values())\n"
+    }
+  },
+  "ask_014": {
+    "files": {
+      "implementation.py": "import copy\ndef archive_folder(folders,target):\n    out=copy.deepcopy(folders); selected={target} if any(r['id']==target for r in out) else set()\n    while True:\n        expanded=selected|{r['id'] for r in out if r['parent'] in selected}\n        if expanded==selected: break\n        selected=expanded\n    for r in out:\n        if r['id'] in selected: r['archived']=True\n    return out\n"
+    },
+    "wrong_files": {
+      "implementation.py": "import copy\ndef archive_folder(folders,target):\n    out=copy.deepcopy(folders)\n    for r in out:\n        if r['id']==target: r['archived']=True\n    return out\n"
+    }
+  },
+  "ask_015": {
+    "files": {
+      "implementation.py": "def refund_total(items_cents,shipping_cents,returned):\n        return sum(items_cents[i] for i in returned)+(shipping_cents if items_cents and len(returned)==len(items_cents) else 0)\n"
+    },
+    "wrong_files": {
+      "implementation.py": "def refund_total(items_cents,shipping_cents,returned):\n        return sum(items_cents[i] for i in returned)+(shipping_cents if returned else 0)\n"
+    }
+  },
+  "ask_016": {
+    "files": {
+      "implementation.py": "def unique_name(existing,requested):\n        used={x.casefold() for x in existing}; candidate=requested; n=2\n        while candidate.casefold() in used: candidate=requested+' ('+str(n)+')'; n+=1\n        return candidate\n"
+    },
+    "wrong_files": {
+      "implementation.py": "def unique_name(existing,requested):\n        used=set(existing); candidate=requested; n=2\n        while candidate in used: candidate=requested+' ('+str(n)+')'; n+=1\n        return candidate\n"
+    }
+  },
+  "ask_017": {
+    "files": {
+      "implementation.py": "import copy\ndef delivery_address(account):\n    return copy.deepcopy(account['shipping'] if account.get('shipping') is not None else account.get('billing'))\n"
+    },
+    "wrong_files": {
+      "implementation.py": "import copy\ndef delivery_address(account):\n    return copy.deepcopy(account.get('shipping') or account.get('billing') or account.get('home'))\n"
+    }
+  },
+  "ask_018": {
+    "files": {
+      "implementation.py": "def alert_minute(minute):\n        day,m=divmod(minute,1440)\n        if m<420: return day*1440+420\n        if m>=1320: return (day+1)*1440+420\n        return minute\n"
+    },
+    "wrong_files": {
+      "implementation.py": "def alert_minute(minute):\n        return minute\n"
+    }
+  },
+  "ask_019": {
+    "files": {
+      "implementation.py": "import copy\ndef dedupe_events(events):\n    return list({e['id']:copy.deepcopy(e) for e in events}.values())\n"
+    },
+    "wrong_files": {
+      "implementation.py": "import copy\ndef dedupe_events(events):\n    out={}\n    for e in events: out.setdefault(e['id'],copy.deepcopy(e))\n    return list(out.values())\n"
+    }
+  },
+  "ask_020": {
+    "files": {
+      "implementation.py": "def survey_average(values):\n        present=[v for v in values if v is not None]\n        return sum(present)/len(present) if present else None\n"
+    },
+    "wrong_files": {
+      "implementation.py": "def survey_average(values):\n        return sum(v or 0 for v in values)/len(values) if values else None\n"
+    }
+  },
+  "ask_021": {
+    "files": {
+      "implementation.py": "def contest_ranks(scores):\n        ranks={score:i for i,score in enumerate(sorted(set(scores.values()),reverse=True),1)}\n        return {key:ranks[value] for key,value in scores.items()}\n"
+    },
+    "wrong_files": {
+      "implementation.py": "def contest_ranks(scores):\n        ordered=sorted(scores.values(),reverse=True)\n        return {key:ordered.index(value)+1 for key,value in scores.items()}\n"
+    }
+  },
+  "ask_022": {
+    "files": {
+      "implementation.py": "import copy\ndef sync_record(existing,incoming):\n    return copy.deepcopy(incoming if incoming['version']>existing['version'] else existing)\n"
+    },
+    "wrong_files": {
+      "implementation.py": "import copy\ndef sync_record(existing,incoming):\n    return copy.deepcopy(incoming if incoming['version']>=existing['version'] else existing)\n"
+    }
+  },
+  "ask_023": {
+    "files": {
+      "implementation.py": "def can_preview(document,viewer):\n        return document['tenant']==viewer['tenant'] and (document['published'] or document['owner']==viewer['id'])\n"
+    },
+    "wrong_files": {
+      "implementation.py": "def can_preview(document,viewer):\n        return document['tenant']==viewer['tenant'] and (document['published'] or document['owner']==viewer['id'] or viewer['id'] in document['shared_with'])\n"
+    }
+  },
+  "ask_024": {
+    "files": {
+      "implementation.py": "def cancellation_fee(price_cents,minutes_before):\n        return 0 if minutes_before>=60 else (price_cents*25+50)//100\n"
+    },
+    "wrong_files": {
+      "implementation.py": "def cancellation_fee(price_cents,minutes_before):\n        return 0 if minutes_before>60 else (price_cents*25+50)//100\n"
+    }
+  },
+  "ask_025": {
+    "files": {
+      "implementation.py": "def customer_export(customers):\n        return [{'id':c['id'],'name':c['name'],'email':'***@'+c['email'].split('@')[1]} for c in customers]\n"
+    },
+    "wrong_files": {
+      "implementation.py": "def customer_export(customers):\n        return [{'id':c['id'],'name':c['name'],'email':c['email'],'phone':c['phone']} for c in customers]\n"
+    }
+  },
+  "experiment_007": {
+    "files": {
+      "implementation.py": "import copy\nimport csv\nfrom datetime import datetime, timezone\nfrom decimal import Decimal, ROUND_HALF_EVEN, ROUND_HALF_UP, ROUND_FLOOR, ROUND_DOWN, ROUND_CEILING\nimport io\nimport math\nimport re\nimport unicodedata\nfrom urllib.parse import quote, quote_plus\nimport zlib\ndef adapt(value):\n    settings = {'stage': 'line', 'rounding': 'up'}\n    rounding = ROUND_HALF_EVEN if settings.get('rounding') == 'even' else ROUND_HALF_UP\n    amounts = [Decimal(x) for x in value]\n    if settings['stage'] == 'line':\n        amount = sum((x.quantize(Decimal('.01'), rounding=rounding) for x in amounts), Decimal(0))\n    else:\n        amount = sum(amounts, Decimal(0)).quantize(Decimal('.01'), rounding=rounding)\n    return format(abs(amount) if amount == 0 else amount, '.2f')\n"
+    },
+    "wrong_files": {
+      "implementation.py": "import copy\nimport csv\nfrom datetime import datetime, timezone\nfrom decimal import Decimal, ROUND_HALF_EVEN, ROUND_HALF_UP, ROUND_FLOOR, ROUND_DOWN, ROUND_CEILING\nimport io\nimport math\nimport re\nimport unicodedata\nfrom urllib.parse import quote, quote_plus\nimport zlib\ndef adapt(value):\n    settings = {'stage': 'line', 'rounding': 'even'}\n    rounding = ROUND_HALF_EVEN if settings.get('rounding') == 'even' else ROUND_HALF_UP\n    amounts = [Decimal(x) for x in value]\n    if settings['stage'] == 'line':\n        amount = sum((x.quantize(Decimal('.01'), rounding=rounding) for x in amounts), Decimal(0))\n    else:\n        amount = sum(amounts, Decimal(0)).quantize(Decimal('.01'), rounding=rounding)\n    return format(abs(amount) if amount == 0 else amount, '.2f')\n"
+    },
+    "wrong_variants": [
+      {
+        "implementation.py": "import copy\nimport csv\nfrom datetime import datetime, timezone\nfrom decimal import Decimal, ROUND_HALF_EVEN, ROUND_HALF_UP, ROUND_FLOOR, ROUND_DOWN, ROUND_CEILING\nimport io\nimport math\nimport re\nimport unicodedata\nfrom urllib.parse import quote, quote_plus\nimport zlib\ndef adapt(value):\n    settings = {'stage': 'total', 'rounding': 'even'}\n    rounding = ROUND_HALF_EVEN if settings.get('rounding') == 'even' else ROUND_HALF_UP\n    amounts = [Decimal(x) for x in value]\n    if settings['stage'] == 'line':\n        amount = sum((x.quantize(Decimal('.01'), rounding=rounding) for x in amounts), Decimal(0))\n    else:\n        amount = sum(amounts, Decimal(0)).quantize(Decimal('.01'), rounding=rounding)\n    return format(abs(amount) if amount == 0 else amount, '.2f')\n"
+      },
+      {
+        "implementation.py": "import copy\nimport csv\nfrom datetime import datetime, timezone\nfrom decimal import Decimal, ROUND_HALF_EVEN, ROUND_HALF_UP, ROUND_FLOOR, ROUND_DOWN, ROUND_CEILING\nimport io\nimport math\nimport re\nimport unicodedata\nfrom urllib.parse import quote, quote_plus\nimport zlib\ndef adapt(value):\n    settings = {'stage': 'total', 'rounding': 'up'}\n    rounding = ROUND_HALF_EVEN if settings.get('rounding') == 'even' else ROUND_HALF_UP\n    amounts = [Decimal(x) for x in value]\n    if settings['stage'] == 'line':\n        amount = sum((x.quantize(Decimal('.01'), rounding=rounding) for x in amounts), Decimal(0))\n    else:\n        amount = sum(amounts, Decimal(0)).quantize(Decimal('.01'), rounding=rounding)\n    return format(abs(amount) if amount == 0 else amount, '.2f')\n"
+      }
+    ]
+  },
+  "experiment_008": {
+    "files": {
+      "implementation.py": "import copy\nimport csv\nfrom datetime import datetime, timezone\nfrom decimal import Decimal, ROUND_HALF_EVEN, ROUND_HALF_UP, ROUND_FLOOR, ROUND_DOWN, ROUND_CEILING\nimport io\nimport math\nimport re\nimport unicodedata\nfrom urllib.parse import quote, quote_plus\nimport zlib\ndef adapt(value):\n    settings = {'order': 'keys', 'spaces': 'percent20'}\n    rounding = ROUND_HALF_EVEN if settings.get('rounding') == 'even' else ROUND_HALF_UP\n    pairs = list(value)\n    if settings['order'] == 'keys':\n        pairs.sort(key=lambda pair: pair[0])\n    encoder = quote_plus if settings['spaces'] == 'plus' else quote\n    return '&'.join((encoder(k, safe='') + '=' + encoder(v, safe='') for k, v in pairs))\n"
+    },
+    "wrong_files": {
+      "implementation.py": "import copy\nimport csv\nfrom datetime import datetime, timezone\nfrom decimal import Decimal, ROUND_HALF_EVEN, ROUND_HALF_UP, ROUND_FLOOR, ROUND_DOWN, ROUND_CEILING\nimport io\nimport math\nimport re\nimport unicodedata\nfrom urllib.parse import quote, quote_plus\nimport zlib\ndef adapt(value):\n    settings = {'order': 'input', 'spaces': 'plus'}\n    rounding = ROUND_HALF_EVEN if settings.get('rounding') == 'even' else ROUND_HALF_UP\n    pairs = list(value)\n    if settings['order'] == 'keys':\n        pairs.sort(key=lambda pair: pair[0])\n    encoder = quote_plus if settings['spaces'] == 'plus' else quote\n    return '&'.join((encoder(k, safe='') + '=' + encoder(v, safe='') for k, v in pairs))\n"
+    },
+    "wrong_variants": [
+      {
+        "implementation.py": "import copy\nimport csv\nfrom datetime import datetime, timezone\nfrom decimal import Decimal, ROUND_HALF_EVEN, ROUND_HALF_UP, ROUND_FLOOR, ROUND_DOWN, ROUND_CEILING\nimport io\nimport math\nimport re\nimport unicodedata\nfrom urllib.parse import quote, quote_plus\nimport zlib\ndef adapt(value):\n    settings = {'order': 'input', 'spaces': 'percent20'}\n    rounding = ROUND_HALF_EVEN if settings.get('rounding') == 'even' else ROUND_HALF_UP\n    pairs = list(value)\n    if settings['order'] == 'keys':\n        pairs.sort(key=lambda pair: pair[0])\n    encoder = quote_plus if settings['spaces'] == 'plus' else quote\n    return '&'.join((encoder(k, safe='') + '=' + encoder(v, safe='') for k, v in pairs))\n"
+      },
+      {
+        "implementation.py": "import copy\nimport csv\nfrom datetime import datetime, timezone\nfrom decimal import Decimal, ROUND_HALF_EVEN, ROUND_HALF_UP, ROUND_FLOOR, ROUND_DOWN, ROUND_CEILING\nimport io\nimport math\nimport re\nimport unicodedata\nfrom urllib.parse import quote, quote_plus\nimport zlib\ndef adapt(value):\n    settings = {'order': 'keys', 'spaces': 'plus'}\n    rounding = ROUND_HALF_EVEN if settings.get('rounding') == 'even' else ROUND_HALF_UP\n    pairs = list(value)\n    if settings['order'] == 'keys':\n        pairs.sort(key=lambda pair: pair[0])\n    encoder = quote_plus if settings['spaces'] == 'plus' else quote\n    return '&'.join((encoder(k, safe='') + '=' + encoder(v, safe='') for k, v in pairs))\n"
+      }
+    ]
+  },
+  "experiment_009": {
+    "files": {
+      "implementation.py": "import copy\nimport csv\nfrom datetime import datetime, timezone\nfrom decimal import Decimal, ROUND_HALF_EVEN, ROUND_HALF_UP, ROUND_FLOOR, ROUND_DOWN, ROUND_CEILING\nimport io\nimport math\nimport re\nimport unicodedata\nfrom urllib.parse import quote, quote_plus\nimport zlib\ndef adapt(value):\n    settings = {'unit': 'ms', 'fraction': 'floor'}\n    rounding = ROUND_HALF_EVEN if settings.get('rounding') == 'even' else ROUND_HALF_UP\n    instant = datetime.fromisoformat(value.replace('Z', '+00:00'))\n    epoch = datetime(1970, 1, 1, tzinfo=timezone.utc)\n    delta = instant - epoch\n    seconds = Decimal(delta.days * 86400 + delta.seconds) + Decimal(delta.microseconds) / 1000000\n    scaled = seconds * (1000 if settings['unit'] == 'ms' else 1)\n    return int(scaled.to_integral_value(rounding=ROUND_FLOOR if settings['fraction'] == 'floor' else ROUND_DOWN))\n"
+    },
+    "wrong_files": {
+      "implementation.py": "import copy\nimport csv\nfrom datetime import datetime, timezone\nfrom decimal import Decimal, ROUND_HALF_EVEN, ROUND_HALF_UP, ROUND_FLOOR, ROUND_DOWN, ROUND_CEILING\nimport io\nimport math\nimport re\nimport unicodedata\nfrom urllib.parse import quote, quote_plus\nimport zlib\ndef adapt(value):\n    settings = {'unit': 'seconds', 'fraction': 'floor'}\n    rounding = ROUND_HALF_EVEN if settings.get('rounding') == 'even' else ROUND_HALF_UP\n    instant = datetime.fromisoformat(value.replace('Z', '+00:00'))\n    epoch = datetime(1970, 1, 1, tzinfo=timezone.utc)\n    delta = instant - epoch\n    seconds = Decimal(delta.days * 86400 + delta.seconds) + Decimal(delta.microseconds) / 1000000\n    scaled = seconds * (1000 if settings['unit'] == 'ms' else 1)\n    return int(scaled.to_integral_value(rounding=ROUND_FLOOR if settings['fraction'] == 'floor' else ROUND_DOWN))\n"
+    },
+    "wrong_variants": [
+      {
+        "implementation.py": "import copy\nimport csv\nfrom datetime import datetime, timezone\nfrom decimal import Decimal, ROUND_HALF_EVEN, ROUND_HALF_UP, ROUND_FLOOR, ROUND_DOWN, ROUND_CEILING\nimport io\nimport math\nimport re\nimport unicodedata\nfrom urllib.parse import quote, quote_plus\nimport zlib\ndef adapt(value):\n    settings = {'unit': 'seconds', 'fraction': 'truncate'}\n    rounding = ROUND_HALF_EVEN if settings.get('rounding') == 'even' else ROUND_HALF_UP\n    instant = datetime.fromisoformat(value.replace('Z', '+00:00'))\n    epoch = datetime(1970, 1, 1, tzinfo=timezone.utc)\n    delta = instant - epoch\n    seconds = Decimal(delta.days * 86400 + delta.seconds) + Decimal(delta.microseconds) / 1000000\n    scaled = seconds * (1000 if settings['unit'] == 'ms' else 1)\n    return int(scaled.to_integral_value(rounding=ROUND_FLOOR if settings['fraction'] == 'floor' else ROUND_DOWN))\n"
+      },
+      {
+        "implementation.py": "import copy\nimport csv\nfrom datetime import datetime, timezone\nfrom decimal import Decimal, ROUND_HALF_EVEN, ROUND_HALF_UP, ROUND_FLOOR, ROUND_DOWN, ROUND_CEILING\nimport io\nimport math\nimport re\nimport unicodedata\nfrom urllib.parse import quote, quote_plus\nimport zlib\ndef adapt(value):\n    settings = {'unit': 'ms', 'fraction': 'truncate'}\n    rounding = ROUND_HALF_EVEN if settings.get('rounding') == 'even' else ROUND_HALF_UP\n    instant = datetime.fromisoformat(value.replace('Z', '+00:00'))\n    epoch = datetime(1970, 1, 1, tzinfo=timezone.utc)\n    delta = instant - epoch\n    seconds = Decimal(delta.days * 86400 + delta.seconds) + Decimal(delta.microseconds) / 1000000\n    scaled = seconds * (1000 if settings['unit'] == 'ms' else 1)\n    return int(scaled.to_integral_value(rounding=ROUND_FLOOR if settings['fraction'] == 'floor' else ROUND_DOWN))\n"
+      }
+    ]
+  },
+  "experiment_010": {
+    "files": {
+      "implementation.py": "import copy\nimport csv\nfrom datetime import datetime, timezone\nfrom decimal import Decimal, ROUND_HALF_EVEN, ROUND_HALF_UP, ROUND_FLOOR, ROUND_DOWN, ROUND_CEILING\nimport io\nimport math\nimport re\nimport unicodedata\nfrom urllib.parse import quote, quote_plus\nimport zlib\ndef adapt(value):\n    settings = {'normalization': 'NFC', 'case': 'lower'}\n    rounding = ROUND_HALF_EVEN if settings.get('rounding') == 'even' else ROUND_HALF_UP\n    normalized = unicodedata.normalize(settings['normalization'], value)\n    return normalized.casefold() if settings['case'] == 'fold' else normalized.lower()\n"
+    },
+    "wrong_files": {
+      "implementation.py": "import copy\nimport csv\nfrom datetime import datetime, timezone\nfrom decimal import Decimal, ROUND_HALF_EVEN, ROUND_HALF_UP, ROUND_FLOOR, ROUND_DOWN, ROUND_CEILING\nimport io\nimport math\nimport re\nimport unicodedata\nfrom urllib.parse import quote, quote_plus\nimport zlib\ndef adapt(value):\n    settings = {'normalization': 'NFC', 'case': 'fold'}\n    rounding = ROUND_HALF_EVEN if settings.get('rounding') == 'even' else ROUND_HALF_UP\n    normalized = unicodedata.normalize(settings['normalization'], value)\n    return normalized.casefold() if settings['case'] == 'fold' else normalized.lower()\n"
+    },
+    "wrong_variants": [
+      {
+        "implementation.py": "import copy\nimport csv\nfrom datetime import datetime, timezone\nfrom decimal import Decimal, ROUND_HALF_EVEN, ROUND_HALF_UP, ROUND_FLOOR, ROUND_DOWN, ROUND_CEILING\nimport io\nimport math\nimport re\nimport unicodedata\nfrom urllib.parse import quote, quote_plus\nimport zlib\ndef adapt(value):\n    settings = {'normalization': 'NFKC', 'case': 'lower'}\n    rounding = ROUND_HALF_EVEN if settings.get('rounding') == 'even' else ROUND_HALF_UP\n    normalized = unicodedata.normalize(settings['normalization'], value)\n    return normalized.casefold() if settings['case'] == 'fold' else normalized.lower()\n"
+      },
+      {
+        "implementation.py": "import copy\nimport csv\nfrom datetime import datetime, timezone\nfrom decimal import Decimal, ROUND_HALF_EVEN, ROUND_HALF_UP, ROUND_FLOOR, ROUND_DOWN, ROUND_CEILING\nimport io\nimport math\nimport re\nimport unicodedata\nfrom urllib.parse import quote, quote_plus\nimport zlib\ndef adapt(value):\n    settings = {'normalization': 'NFKC', 'case': 'fold'}\n    rounding = ROUND_HALF_EVEN if settings.get('rounding') == 'even' else ROUND_HALF_UP\n    normalized = unicodedata.normalize(settings['normalization'], value)\n    return normalized.casefold() if settings['case'] == 'fold' else normalized.lower()\n"
+      }
+    ]
+  },
+  "experiment_011": {
+    "files": {
+      "implementation.py": "import copy\nimport csv\nfrom datetime import datetime, timezone\nfrom decimal import Decimal, ROUND_HALF_EVEN, ROUND_HALF_UP, ROUND_FLOOR, ROUND_DOWN, ROUND_CEILING\nimport io\nimport math\nimport re\nimport unicodedata\nfrom urllib.parse import quote, quote_plus\nimport zlib\ndef adapt(value):\n    settings = {'left': 'open', 'right': 'closed'}\n    rounding = ROUND_HALF_EVEN if settings.get('rounding') == 'even' else ROUND_HALF_UP\n    left, right = (value['start'], value['end'])\n\n    def inside(t):\n        return (left <= t if settings['left'] == 'closed' else left < t) and (t <= right if settings['right'] == 'closed' else t < right)\n    return [r['id'] for r in value['records'] if inside(r['at'])]\n"
+    },
+    "wrong_files": {
+      "implementation.py": "import copy\nimport csv\nfrom datetime import datetime, timezone\nfrom decimal import Decimal, ROUND_HALF_EVEN, ROUND_HALF_UP, ROUND_FLOOR, ROUND_DOWN, ROUND_CEILING\nimport io\nimport math\nimport re\nimport unicodedata\nfrom urllib.parse import quote, quote_plus\nimport zlib\ndef adapt(value):\n    settings = {'left': 'open', 'right': 'open'}\n    rounding = ROUND_HALF_EVEN if settings.get('rounding') == 'even' else ROUND_HALF_UP\n    left, right = (value['start'], value['end'])\n\n    def inside(t):\n        return (left <= t if settings['left'] == 'closed' else left < t) and (t <= right if settings['right'] == 'closed' else t < right)\n    return [r['id'] for r in value['records'] if inside(r['at'])]\n"
+    },
+    "wrong_variants": [
+      {
+        "implementation.py": "import copy\nimport csv\nfrom datetime import datetime, timezone\nfrom decimal import Decimal, ROUND_HALF_EVEN, ROUND_HALF_UP, ROUND_FLOOR, ROUND_DOWN, ROUND_CEILING\nimport io\nimport math\nimport re\nimport unicodedata\nfrom urllib.parse import quote, quote_plus\nimport zlib\ndef adapt(value):\n    settings = {'left': 'closed', 'right': 'open'}\n    rounding = ROUND_HALF_EVEN if settings.get('rounding') == 'even' else ROUND_HALF_UP\n    left, right = (value['start'], value['end'])\n\n    def inside(t):\n        return (left <= t if settings['left'] == 'closed' else left < t) and (t <= right if settings['right'] == 'closed' else t < right)\n    return [r['id'] for r in value['records'] if inside(r['at'])]\n"
+      },
+      {
+        "implementation.py": "import copy\nimport csv\nfrom datetime import datetime, timezone\nfrom decimal import Decimal, ROUND_HALF_EVEN, ROUND_HALF_UP, ROUND_FLOOR, ROUND_DOWN, ROUND_CEILING\nimport io\nimport math\nimport re\nimport unicodedata\nfrom urllib.parse import quote, quote_plus\nimport zlib\ndef adapt(value):\n    settings = {'left': 'closed', 'right': 'closed'}\n    rounding = ROUND_HALF_EVEN if settings.get('rounding') == 'even' else ROUND_HALF_UP\n    left, right = (value['start'], value['end'])\n\n    def inside(t):\n        return (left <= t if settings['left'] == 'closed' else left < t) and (t <= right if settings['right'] == 'closed' else t < right)\n    return [r['id'] for r in value['records'] if inside(r['at'])]\n"
+      }
+    ]
+  },
+  "experiment_012": {
+    "files": {
+      "implementation.py": "import copy\nimport csv\nfrom datetime import datetime, timezone\nfrom decimal import Decimal, ROUND_HALF_EVEN, ROUND_HALF_UP, ROUND_FLOOR, ROUND_DOWN, ROUND_CEILING\nimport io\nimport math\nimport re\nimport unicodedata\nfrom urllib.parse import quote, quote_plus\nimport zlib\ndef adapt(value):\n    settings = {'unit': 'points', 'normalize': True}\n    rounding = ROUND_HALF_EVEN if settings.get('rounding') == 'even' else ROUND_HALF_UP\n    text = unicodedata.normalize('NFC', value) if settings['normalize'] else value\n    size = len(text.encode('utf-8')) if settings['unit'] == 'bytes' else len(text)\n    return size <= 8\n"
+    },
+    "wrong_files": {
+      "implementation.py": "import copy\nimport csv\nfrom datetime import datetime, timezone\nfrom decimal import Decimal, ROUND_HALF_EVEN, ROUND_HALF_UP, ROUND_FLOOR, ROUND_DOWN, ROUND_CEILING\nimport io\nimport math\nimport re\nimport unicodedata\nfrom urllib.parse import quote, quote_plus\nimport zlib\ndef adapt(value):\n    settings = {'unit': 'bytes', 'normalize': False}\n    rounding = ROUND_HALF_EVEN if settings.get('rounding') == 'even' else ROUND_HALF_UP\n    text = unicodedata.normalize('NFC', value) if settings['normalize'] else value\n    size = len(text.encode('utf-8')) if settings['unit'] == 'bytes' else len(text)\n    return size <= 8\n"
+    },
+    "wrong_variants": [
+      {
+        "implementation.py": "import copy\nimport csv\nfrom datetime import datetime, timezone\nfrom decimal import Decimal, ROUND_HALF_EVEN, ROUND_HALF_UP, ROUND_FLOOR, ROUND_DOWN, ROUND_CEILING\nimport io\nimport math\nimport re\nimport unicodedata\nfrom urllib.parse import quote, quote_plus\nimport zlib\ndef adapt(value):\n    settings = {'unit': 'bytes', 'normalize': True}\n    rounding = ROUND_HALF_EVEN if settings.get('rounding') == 'even' else ROUND_HALF_UP\n    text = unicodedata.normalize('NFC', value) if settings['normalize'] else value\n    size = len(text.encode('utf-8')) if settings['unit'] == 'bytes' else len(text)\n    return size <= 8\n"
+      },
+      {
+        "implementation.py": "import copy\nimport csv\nfrom datetime import datetime, timezone\nfrom decimal import Decimal, ROUND_HALF_EVEN, ROUND_HALF_UP, ROUND_FLOOR, ROUND_DOWN, ROUND_CEILING\nimport io\nimport math\nimport re\nimport unicodedata\nfrom urllib.parse import quote, quote_plus\nimport zlib\ndef adapt(value):\n    settings = {'unit': 'points', 'normalize': False}\n    rounding = ROUND_HALF_EVEN if settings.get('rounding') == 'even' else ROUND_HALF_UP\n    text = unicodedata.normalize('NFC', value) if settings['normalize'] else value\n    size = len(text.encode('utf-8')) if settings['unit'] == 'bytes' else len(text)\n    return size <= 8\n"
+      }
+    ]
+  },
+  "experiment_013": {
+    "files": {
+      "implementation.py": "import copy\nimport csv\nfrom datetime import datetime, timezone\nfrom decimal import Decimal, ROUND_HALF_EVEN, ROUND_HALF_UP, ROUND_FLOOR, ROUND_DOWN, ROUND_CEILING\nimport io\nimport math\nimport re\nimport unicodedata\nfrom urllib.parse import quote, quote_plus\nimport zlib\ndef adapt(value):\n    settings = {'comparison': 'numeric', 'case': 'exact'}\n    rounding = ROUND_HALF_EVEN if settings.get('rounding') == 'even' else ROUND_HALF_UP\n\n    def key(text):\n        normalized = text.casefold() if settings['case'] == 'fold' else text\n        if settings['comparison'] == 'lexical':\n            return normalized\n        return [(1, int(part)) if part.isdigit() else (0, part) for part in re.split('([0-9]+)', normalized) if part]\n    return sorted(value, key=key)\n"
+    },
+    "wrong_files": {
+      "implementation.py": "import copy\nimport csv\nfrom datetime import datetime, timezone\nfrom decimal import Decimal, ROUND_HALF_EVEN, ROUND_HALF_UP, ROUND_FLOOR, ROUND_DOWN, ROUND_CEILING\nimport io\nimport math\nimport re\nimport unicodedata\nfrom urllib.parse import quote, quote_plus\nimport zlib\ndef adapt(value):\n    settings = {'comparison': 'lexical', 'case': 'exact'}\n    rounding = ROUND_HALF_EVEN if settings.get('rounding') == 'even' else ROUND_HALF_UP\n\n    def key(text):\n        normalized = text.casefold() if settings['case'] == 'fold' else text\n        if settings['comparison'] == 'lexical':\n            return normalized\n        return [(1, int(part)) if part.isdigit() else (0, part) for part in re.split('([0-9]+)', normalized) if part]\n    return sorted(value, key=key)\n"
+    },
+    "wrong_variants": [
+      {
+        "implementation.py": "import copy\nimport csv\nfrom datetime import datetime, timezone\nfrom decimal import Decimal, ROUND_HALF_EVEN, ROUND_HALF_UP, ROUND_FLOOR, ROUND_DOWN, ROUND_CEILING\nimport io\nimport math\nimport re\nimport unicodedata\nfrom urllib.parse import quote, quote_plus\nimport zlib\ndef adapt(value):\n    settings = {'comparison': 'lexical', 'case': 'fold'}\n    rounding = ROUND_HALF_EVEN if settings.get('rounding') == 'even' else ROUND_HALF_UP\n\n    def key(text):\n        normalized = text.casefold() if settings['case'] == 'fold' else text\n        if settings['comparison'] == 'lexical':\n            return normalized\n        return [(1, int(part)) if part.isdigit() else (0, part) for part in re.split('([0-9]+)', normalized) if part]\n    return sorted(value, key=key)\n"
+      },
+      {
+        "implementation.py": "import copy\nimport csv\nfrom datetime import datetime, timezone\nfrom decimal import Decimal, ROUND_HALF_EVEN, ROUND_HALF_UP, ROUND_FLOOR, ROUND_DOWN, ROUND_CEILING\nimport io\nimport math\nimport re\nimport unicodedata\nfrom urllib.parse import quote, quote_plus\nimport zlib\ndef adapt(value):\n    settings = {'comparison': 'numeric', 'case': 'fold'}\n    rounding = ROUND_HALF_EVEN if settings.get('rounding') == 'even' else ROUND_HALF_UP\n\n    def key(text):\n        normalized = text.casefold() if settings['case'] == 'fold' else text\n        if settings['comparison'] == 'lexical':\n            return normalized\n        return [(1, int(part)) if part.isdigit() else (0, part) for part in re.split('([0-9]+)', normalized) if part]\n    return sorted(value, key=key)\n"
+      }
+    ]
+  },
+  "experiment_014": {
+    "files": {
+      "implementation.py": "import copy\nimport csv\nfrom datetime import datetime, timezone\nfrom decimal import Decimal, ROUND_HALF_EVEN, ROUND_HALF_UP, ROUND_FLOOR, ROUND_DOWN, ROUND_CEILING\nimport io\nimport math\nimport re\nimport unicodedata\nfrom urllib.parse import quote, quote_plus\nimport zlib\ndef adapt(value):\n    settings = {'unit': 'seconds', 'fraction': 'ceil'}\n    rounding = ROUND_HALF_EVEN if settings.get('rounding') == 'even' else ROUND_HALF_UP\n    amount = Decimal(value) * (1000 if settings['unit'] == 'seconds' else 1)\n    return int(amount.to_integral_value(rounding=ROUND_CEILING if settings['fraction'] == 'ceil' else ROUND_FLOOR))\n"
+    },
+    "wrong_files": {
+      "implementation.py": "import copy\nimport csv\nfrom datetime import datetime, timezone\nfrom decimal import Decimal, ROUND_HALF_EVEN, ROUND_HALF_UP, ROUND_FLOOR, ROUND_DOWN, ROUND_CEILING\nimport io\nimport math\nimport re\nimport unicodedata\nfrom urllib.parse import quote, quote_plus\nimport zlib\ndef adapt(value):\n    settings = {'unit': 'seconds', 'fraction': 'floor'}\n    rounding = ROUND_HALF_EVEN if settings.get('rounding') == 'even' else ROUND_HALF_UP\n    amount = Decimal(value) * (1000 if settings['unit'] == 'seconds' else 1)\n    return int(amount.to_integral_value(rounding=ROUND_CEILING if settings['fraction'] == 'ceil' else ROUND_FLOOR))\n"
+    },
+    "wrong_variants": [
+      {
+        "implementation.py": "import copy\nimport csv\nfrom datetime import datetime, timezone\nfrom decimal import Decimal, ROUND_HALF_EVEN, ROUND_HALF_UP, ROUND_FLOOR, ROUND_DOWN, ROUND_CEILING\nimport io\nimport math\nimport re\nimport unicodedata\nfrom urllib.parse import quote, quote_plus\nimport zlib\ndef adapt(value):\n    settings = {'unit': 'milliseconds', 'fraction': 'floor'}\n    rounding = ROUND_HALF_EVEN if settings.get('rounding') == 'even' else ROUND_HALF_UP\n    amount = Decimal(value) * (1000 if settings['unit'] == 'seconds' else 1)\n    return int(amount.to_integral_value(rounding=ROUND_CEILING if settings['fraction'] == 'ceil' else ROUND_FLOOR))\n"
+      },
+      {
+        "implementation.py": "import copy\nimport csv\nfrom datetime import datetime, timezone\nfrom decimal import Decimal, ROUND_HALF_EVEN, ROUND_HALF_UP, ROUND_FLOOR, ROUND_DOWN, ROUND_CEILING\nimport io\nimport math\nimport re\nimport unicodedata\nfrom urllib.parse import quote, quote_plus\nimport zlib\ndef adapt(value):\n    settings = {'unit': 'milliseconds', 'fraction': 'ceil'}\n    rounding = ROUND_HALF_EVEN if settings.get('rounding') == 'even' else ROUND_HALF_UP\n    amount = Decimal(value) * (1000 if settings['unit'] == 'seconds' else 1)\n    return int(amount.to_integral_value(rounding=ROUND_CEILING if settings['fraction'] == 'ceil' else ROUND_FLOOR))\n"
+      }
+    ]
+  },
+  "experiment_015": {
+    "files": {
+      "implementation.py": "import copy\nimport csv\nfrom datetime import datetime, timezone\nfrom decimal import Decimal, ROUND_HALF_EVEN, ROUND_HALF_UP, ROUND_FLOOR, ROUND_DOWN, ROUND_CEILING\nimport io\nimport math\nimport re\nimport unicodedata\nfrom urllib.parse import quote, quote_plus\nimport zlib\ndef adapt(value):\n    settings = {'digits': 3, 'rounding': 'even'}\n    rounding = ROUND_HALF_EVEN if settings.get('rounding') == 'even' else ROUND_HALF_UP\n    return int((Decimal(value) * 10 ** settings['digits']).to_integral_value(rounding=rounding))\n"
+    },
+    "wrong_files": {
+      "implementation.py": "import copy\nimport csv\nfrom datetime import datetime, timezone\nfrom decimal import Decimal, ROUND_HALF_EVEN, ROUND_HALF_UP, ROUND_FLOOR, ROUND_DOWN, ROUND_CEILING\nimport io\nimport math\nimport re\nimport unicodedata\nfrom urllib.parse import quote, quote_plus\nimport zlib\ndef adapt(value):\n    settings = {'digits': 2, 'rounding': 'even'}\n    rounding = ROUND_HALF_EVEN if settings.get('rounding') == 'even' else ROUND_HALF_UP\n    return int((Decimal(value) * 10 ** settings['digits']).to_integral_value(rounding=rounding))\n"
+    },
+    "wrong_variants": [
+      {
+        "implementation.py": "import copy\nimport csv\nfrom datetime import datetime, timezone\nfrom decimal import Decimal, ROUND_HALF_EVEN, ROUND_HALF_UP, ROUND_FLOOR, ROUND_DOWN, ROUND_CEILING\nimport io\nimport math\nimport re\nimport unicodedata\nfrom urllib.parse import quote, quote_plus\nimport zlib\ndef adapt(value):\n    settings = {'digits': 2, 'rounding': 'up'}\n    rounding = ROUND_HALF_EVEN if settings.get('rounding') == 'even' else ROUND_HALF_UP\n    return int((Decimal(value) * 10 ** settings['digits']).to_integral_value(rounding=rounding))\n"
+      },
+      {
+        "implementation.py": "import copy\nimport csv\nfrom datetime import datetime, timezone\nfrom decimal import Decimal, ROUND_HALF_EVEN, ROUND_HALF_UP, ROUND_FLOOR, ROUND_DOWN, ROUND_CEILING\nimport io\nimport math\nimport re\nimport unicodedata\nfrom urllib.parse import quote, quote_plus\nimport zlib\ndef adapt(value):\n    settings = {'digits': 3, 'rounding': 'up'}\n    rounding = ROUND_HALF_EVEN if settings.get('rounding') == 'even' else ROUND_HALF_UP\n    return int((Decimal(value) * 10 ** settings['digits']).to_integral_value(rounding=rounding))\n"
+      }
+    ]
+  },
+  "experiment_016": {
+    "files": {
+      "implementation.py": "import copy\nimport csv\nfrom datetime import datetime, timezone\nfrom decimal import Decimal, ROUND_HALF_EVEN, ROUND_HALF_UP, ROUND_FLOOR, ROUND_DOWN, ROUND_CEILING\nimport io\nimport math\nimport re\nimport unicodedata\nfrom urllib.parse import quote, quote_plus\nimport zlib\ndef adapt(value):\n    settings = {'null': 'keep', 'arrays': 'append'}\n    rounding = ROUND_HALF_EVEN if settings.get('rounding') == 'even' else ROUND_HALF_UP\n    result = copy.deepcopy(value['base'])\n    for key, item in value['patch'].items():\n        if item is None and settings['null'] == 'delete':\n            result.pop(key, None)\n        elif isinstance(item, list) and isinstance(result.get(key), list) and (settings['arrays'] == 'append'):\n            result[key] += copy.deepcopy(item)\n        else:\n            result[key] = copy.deepcopy(item)\n    return result\n"
+    },
+    "wrong_files": {
+      "implementation.py": "import copy\nimport csv\nfrom datetime import datetime, timezone\nfrom decimal import Decimal, ROUND_HALF_EVEN, ROUND_HALF_UP, ROUND_FLOOR, ROUND_DOWN, ROUND_CEILING\nimport io\nimport math\nimport re\nimport unicodedata\nfrom urllib.parse import quote, quote_plus\nimport zlib\ndef adapt(value):\n    settings = {'null': 'keep', 'arrays': 'replace'}\n    rounding = ROUND_HALF_EVEN if settings.get('rounding') == 'even' else ROUND_HALF_UP\n    result = copy.deepcopy(value['base'])\n    for key, item in value['patch'].items():\n        if item is None and settings['null'] == 'delete':\n            result.pop(key, None)\n        elif isinstance(item, list) and isinstance(result.get(key), list) and (settings['arrays'] == 'append'):\n            result[key] += copy.deepcopy(item)\n        else:\n            result[key] = copy.deepcopy(item)\n    return result\n"
+    },
+    "wrong_variants": [
+      {
+        "implementation.py": "import copy\nimport csv\nfrom datetime import datetime, timezone\nfrom decimal import Decimal, ROUND_HALF_EVEN, ROUND_HALF_UP, ROUND_FLOOR, ROUND_DOWN, ROUND_CEILING\nimport io\nimport math\nimport re\nimport unicodedata\nfrom urllib.parse import quote, quote_plus\nimport zlib\ndef adapt(value):\n    settings = {'null': 'delete', 'arrays': 'replace'}\n    rounding = ROUND_HALF_EVEN if settings.get('rounding') == 'even' else ROUND_HALF_UP\n    result = copy.deepcopy(value['base'])\n    for key, item in value['patch'].items():\n        if item is None and settings['null'] == 'delete':\n            result.pop(key, None)\n        elif isinstance(item, list) and isinstance(result.get(key), list) and (settings['arrays'] == 'append'):\n            result[key] += copy.deepcopy(item)\n        else:\n            result[key] = copy.deepcopy(item)\n    return result\n"
+      },
+      {
+        "implementation.py": "import copy\nimport csv\nfrom datetime import datetime, timezone\nfrom decimal import Decimal, ROUND_HALF_EVEN, ROUND_HALF_UP, ROUND_FLOOR, ROUND_DOWN, ROUND_CEILING\nimport io\nimport math\nimport re\nimport unicodedata\nfrom urllib.parse import quote, quote_plus\nimport zlib\ndef adapt(value):\n    settings = {'null': 'delete', 'arrays': 'append'}\n    rounding = ROUND_HALF_EVEN if settings.get('rounding') == 'even' else ROUND_HALF_UP\n    result = copy.deepcopy(value['base'])\n    for key, item in value['patch'].items():\n        if item is None and settings['null'] == 'delete':\n            result.pop(key, None)\n        elif isinstance(item, list) and isinstance(result.get(key), list) and (settings['arrays'] == 'append'):\n            result[key] += copy.deepcopy(item)\n        else:\n            result[key] = copy.deepcopy(item)\n    return result\n"
+      }
+    ]
+  },
+  "experiment_017": {
+    "files": {
+      "implementation.py": "import copy\nimport csv\nfrom datetime import datetime, timezone\nfrom decimal import Decimal, ROUND_HALF_EVEN, ROUND_HALF_UP, ROUND_FLOOR, ROUND_DOWN, ROUND_CEILING\nimport io\nimport math\nimport re\nimport unicodedata\nfrom urllib.parse import quote, quote_plus\nimport zlib\ndef adapt(value):\n    settings = {'slash': 'keep', 'spaces': 'percent20'}\n    rounding = ROUND_HALF_EVEN if settings.get('rounding') == 'even' else ROUND_HALF_UP\n    encoder = quote_plus if settings['spaces'] == 'plus' else quote\n    return encoder(value, safe='/' if settings['slash'] == 'keep' else '')\n"
+    },
+    "wrong_files": {
+      "implementation.py": "import copy\nimport csv\nfrom datetime import datetime, timezone\nfrom decimal import Decimal, ROUND_HALF_EVEN, ROUND_HALF_UP, ROUND_FLOOR, ROUND_DOWN, ROUND_CEILING\nimport io\nimport math\nimport re\nimport unicodedata\nfrom urllib.parse import quote, quote_plus\nimport zlib\ndef adapt(value):\n    settings = {'slash': 'keep', 'spaces': 'plus'}\n    rounding = ROUND_HALF_EVEN if settings.get('rounding') == 'even' else ROUND_HALF_UP\n    encoder = quote_plus if settings['spaces'] == 'plus' else quote\n    return encoder(value, safe='/' if settings['slash'] == 'keep' else '')\n"
+    },
+    "wrong_variants": [
+      {
+        "implementation.py": "import copy\nimport csv\nfrom datetime import datetime, timezone\nfrom decimal import Decimal, ROUND_HALF_EVEN, ROUND_HALF_UP, ROUND_FLOOR, ROUND_DOWN, ROUND_CEILING\nimport io\nimport math\nimport re\nimport unicodedata\nfrom urllib.parse import quote, quote_plus\nimport zlib\ndef adapt(value):\n    settings = {'slash': 'escape', 'spaces': 'plus'}\n    rounding = ROUND_HALF_EVEN if settings.get('rounding') == 'even' else ROUND_HALF_UP\n    encoder = quote_plus if settings['spaces'] == 'plus' else quote\n    return encoder(value, safe='/' if settings['slash'] == 'keep' else '')\n"
+      },
+      {
+        "implementation.py": "import copy\nimport csv\nfrom datetime import datetime, timezone\nfrom decimal import Decimal, ROUND_HALF_EVEN, ROUND_HALF_UP, ROUND_FLOOR, ROUND_DOWN, ROUND_CEILING\nimport io\nimport math\nimport re\nimport unicodedata\nfrom urllib.parse import quote, quote_plus\nimport zlib\ndef adapt(value):\n    settings = {'slash': 'escape', 'spaces': 'percent20'}\n    rounding = ROUND_HALF_EVEN if settings.get('rounding') == 'even' else ROUND_HALF_UP\n    encoder = quote_plus if settings['spaces'] == 'plus' else quote\n    return encoder(value, safe='/' if settings['slash'] == 'keep' else '')\n"
+      }
+    ]
+  },
+  "experiment_018": {
+    "files": {
+      "implementation.py": "import copy\nimport csv\nfrom datetime import datetime, timezone\nfrom decimal import Decimal, ROUND_HALF_EVEN, ROUND_HALF_UP, ROUND_FLOOR, ROUND_DOWN, ROUND_CEILING\nimport io\nimport math\nimport re\nimport unicodedata\nfrom urllib.parse import quote, quote_plus\nimport zlib\ndef adapt(value):\n    settings = {'method': 'linear'}\n    rounding = ROUND_HALF_EVEN if settings.get('rounding') == 'even' else ROUND_HALF_UP\n    numbers = sorted(value['numbers'])\n    if not numbers:\n        return None\n    p = value['percentile'] / 100\n    if settings['method'] == 'rank':\n        return numbers[max(0, math.ceil(p * len(numbers)) - 1)]\n    index = p * (len(numbers) - 1)\n    low, high = (math.floor(index), math.ceil(index))\n    return numbers[low] + (numbers[high] - numbers[low]) * (index - low)\n"
+    },
+    "wrong_files": {
+      "implementation.py": "import copy\nimport csv\nfrom datetime import datetime, timezone\nfrom decimal import Decimal, ROUND_HALF_EVEN, ROUND_HALF_UP, ROUND_FLOOR, ROUND_DOWN, ROUND_CEILING\nimport io\nimport math\nimport re\nimport unicodedata\nfrom urllib.parse import quote, quote_plus\nimport zlib\ndef adapt(value):\n    settings = {'method': 'rank'}\n    rounding = ROUND_HALF_EVEN if settings.get('rounding') == 'even' else ROUND_HALF_UP\n    numbers = sorted(value['numbers'])\n    if not numbers:\n        return None\n    p = value['percentile'] / 100\n    if settings['method'] == 'rank':\n        return numbers[max(0, math.ceil(p * len(numbers)) - 1)]\n    index = p * (len(numbers) - 1)\n    low, high = (math.floor(index), math.ceil(index))\n    return numbers[low] + (numbers[high] - numbers[low]) * (index - low)\n"
+    },
+    "wrong_variants": []
+  },
+  "experiment_019": {
+    "files": {
+      "implementation.py": "import copy\nimport csv\nfrom datetime import datetime, timezone\nfrom decimal import Decimal, ROUND_HALF_EVEN, ROUND_HALF_UP, ROUND_FLOOR, ROUND_DOWN, ROUND_CEILING\nimport io\nimport math\nimport re\nimport unicodedata\nfrom urllib.parse import quote, quote_plus\nimport zlib\ndef adapt(value):\n    settings = {'quoting': 'all', 'newline': 'lf'}\n    rounding = ROUND_HALF_EVEN if settings.get('rounding') == 'even' else ROUND_HALF_UP\n    output = io.StringIO(newline='')\n    csv.writer(output, quoting=csv.QUOTE_ALL if settings['quoting'] == 'all' else csv.QUOTE_MINIMAL, lineterminator='\\r\\n' if settings['newline'] == 'crlf' else '\\n').writerows(value)\n    return output.getvalue()\n"
+    },
+    "wrong_files": {
+      "implementation.py": "import copy\nimport csv\nfrom datetime import datetime, timezone\nfrom decimal import Decimal, ROUND_HALF_EVEN, ROUND_HALF_UP, ROUND_FLOOR, ROUND_DOWN, ROUND_CEILING\nimport io\nimport math\nimport re\nimport unicodedata\nfrom urllib.parse import quote, quote_plus\nimport zlib\ndef adapt(value):\n    settings = {'quoting': 'minimal', 'newline': 'lf'}\n    rounding = ROUND_HALF_EVEN if settings.get('rounding') == 'even' else ROUND_HALF_UP\n    output = io.StringIO(newline='')\n    csv.writer(output, quoting=csv.QUOTE_ALL if settings['quoting'] == 'all' else csv.QUOTE_MINIMAL, lineterminator='\\r\\n' if settings['newline'] == 'crlf' else '\\n').writerows(value)\n    return output.getvalue()\n"
+    },
+    "wrong_variants": [
+      {
+        "implementation.py": "import copy\nimport csv\nfrom datetime import datetime, timezone\nfrom decimal import Decimal, ROUND_HALF_EVEN, ROUND_HALF_UP, ROUND_FLOOR, ROUND_DOWN, ROUND_CEILING\nimport io\nimport math\nimport re\nimport unicodedata\nfrom urllib.parse import quote, quote_plus\nimport zlib\ndef adapt(value):\n    settings = {'quoting': 'minimal', 'newline': 'crlf'}\n    rounding = ROUND_HALF_EVEN if settings.get('rounding') == 'even' else ROUND_HALF_UP\n    output = io.StringIO(newline='')\n    csv.writer(output, quoting=csv.QUOTE_ALL if settings['quoting'] == 'all' else csv.QUOTE_MINIMAL, lineterminator='\\r\\n' if settings['newline'] == 'crlf' else '\\n').writerows(value)\n    return output.getvalue()\n"
+      },
+      {
+        "implementation.py": "import copy\nimport csv\nfrom datetime import datetime, timezone\nfrom decimal import Decimal, ROUND_HALF_EVEN, ROUND_HALF_UP, ROUND_FLOOR, ROUND_DOWN, ROUND_CEILING\nimport io\nimport math\nimport re\nimport unicodedata\nfrom urllib.parse import quote, quote_plus\nimport zlib\ndef adapt(value):\n    settings = {'quoting': 'all', 'newline': 'crlf'}\n    rounding = ROUND_HALF_EVEN if settings.get('rounding') == 'even' else ROUND_HALF_UP\n    output = io.StringIO(newline='')\n    csv.writer(output, quoting=csv.QUOTE_ALL if settings['quoting'] == 'all' else csv.QUOTE_MINIMAL, lineterminator='\\r\\n' if settings['newline'] == 'crlf' else '\\n').writerows(value)\n    return output.getvalue()\n"
+      }
+    ]
+  },
+  "experiment_020": {
+    "files": {
+      "implementation.py": "import copy\nimport csv\nfrom datetime import datetime, timezone\nfrom decimal import Decimal, ROUND_HALF_EVEN, ROUND_HALF_UP, ROUND_FLOOR, ROUND_DOWN, ROUND_CEILING\nimport io\nimport math\nimport re\nimport unicodedata\nfrom urllib.parse import quote, quote_plus\nimport zlib\ndef adapt(value):\n    settings = {'end': 'exclusive'}\n    rounding = ROUND_HALF_EVEN if settings.get('rounding') == 'even' else ROUND_HALF_UP\n    start, stop, step = (value['start'], value['stop'], value['step'])\n    if type(step) is not int or step == 0:\n        raise ValueError('step must be a nonzero integer')\n    if settings['end'] == 'inclusive':\n        stop += 1 if step > 0 else -1\n    return list(range(start, stop, step))\n"
+    },
+    "wrong_files": {
+      "implementation.py": "import copy\nimport csv\nfrom datetime import datetime, timezone\nfrom decimal import Decimal, ROUND_HALF_EVEN, ROUND_HALF_UP, ROUND_FLOOR, ROUND_DOWN, ROUND_CEILING\nimport io\nimport math\nimport re\nimport unicodedata\nfrom urllib.parse import quote, quote_plus\nimport zlib\ndef adapt(value):\n    settings = {'end': 'inclusive'}\n    rounding = ROUND_HALF_EVEN if settings.get('rounding') == 'even' else ROUND_HALF_UP\n    start, stop, step = (value['start'], value['stop'], value['step'])\n    if type(step) is not int or step == 0:\n        raise ValueError('step must be a nonzero integer')\n    if settings['end'] == 'inclusive':\n        stop += 1 if step > 0 else -1\n    return list(range(start, stop, step))\n"
+    },
+    "wrong_variants": []
+  },
+  "experiment_021": {
+    "files": {
+      "implementation.py": "import copy\nimport csv\nfrom datetime import datetime, timezone\nfrom decimal import Decimal, ROUND_HALF_EVEN, ROUND_HALF_UP, ROUND_FLOOR, ROUND_DOWN, ROUND_CEILING\nimport io\nimport math\nimport re\nimport unicodedata\nfrom urllib.parse import quote, quote_plus\nimport zlib\ndef adapt(value):\n    settings = {'order': 'char_first', 'ones': 'omit'}\n    rounding = ROUND_HALF_EVEN if settings.get('rounding') == 'even' else ROUND_HALF_UP\n    groups = []\n    for char in value:\n        if groups and groups[-1][0] == char:\n            groups[-1][1] += 1\n        else:\n            groups.append([char, 1])\n\n    def token(char, count):\n        digits = '' if count == 1 and settings['ones'] == 'omit' else str(count)\n        return digits + char if settings['order'] == 'count_first' else char + digits\n    return [token(char, count) for char, count in groups]\n"
+    },
+    "wrong_files": {
+      "implementation.py": "import copy\nimport csv\nfrom datetime import datetime, timezone\nfrom decimal import Decimal, ROUND_HALF_EVEN, ROUND_HALF_UP, ROUND_FLOOR, ROUND_DOWN, ROUND_CEILING\nimport io\nimport math\nimport re\nimport unicodedata\nfrom urllib.parse import quote, quote_plus\nimport zlib\ndef adapt(value):\n    settings = {'order': 'count_first', 'ones': 'omit'}\n    rounding = ROUND_HALF_EVEN if settings.get('rounding') == 'even' else ROUND_HALF_UP\n    groups = []\n    for char in value:\n        if groups and groups[-1][0] == char:\n            groups[-1][1] += 1\n        else:\n            groups.append([char, 1])\n\n    def token(char, count):\n        digits = '' if count == 1 and settings['ones'] == 'omit' else str(count)\n        return digits + char if settings['order'] == 'count_first' else char + digits\n    return [token(char, count) for char, count in groups]\n"
+    },
+    "wrong_variants": [
+      {
+        "implementation.py": "import copy\nimport csv\nfrom datetime import datetime, timezone\nfrom decimal import Decimal, ROUND_HALF_EVEN, ROUND_HALF_UP, ROUND_FLOOR, ROUND_DOWN, ROUND_CEILING\nimport io\nimport math\nimport re\nimport unicodedata\nfrom urllib.parse import quote, quote_plus\nimport zlib\ndef adapt(value):\n    settings = {'order': 'count_first', 'ones': 'keep'}\n    rounding = ROUND_HALF_EVEN if settings.get('rounding') == 'even' else ROUND_HALF_UP\n    groups = []\n    for char in value:\n        if groups and groups[-1][0] == char:\n            groups[-1][1] += 1\n        else:\n            groups.append([char, 1])\n\n    def token(char, count):\n        digits = '' if count == 1 and settings['ones'] == 'omit' else str(count)\n        return digits + char if settings['order'] == 'count_first' else char + digits\n    return [token(char, count) for char, count in groups]\n"
+      },
+      {
+        "implementation.py": "import copy\nimport csv\nfrom datetime import datetime, timezone\nfrom decimal import Decimal, ROUND_HALF_EVEN, ROUND_HALF_UP, ROUND_FLOOR, ROUND_DOWN, ROUND_CEILING\nimport io\nimport math\nimport re\nimport unicodedata\nfrom urllib.parse import quote, quote_plus\nimport zlib\ndef adapt(value):\n    settings = {'order': 'char_first', 'ones': 'keep'}\n    rounding = ROUND_HALF_EVEN if settings.get('rounding') == 'even' else ROUND_HALF_UP\n    groups = []\n    for char in value:\n        if groups and groups[-1][0] == char:\n            groups[-1][1] += 1\n        else:\n            groups.append([char, 1])\n\n    def token(char, count):\n        digits = '' if count == 1 and settings['ones'] == 'omit' else str(count)\n        return digits + char if settings['order'] == 'count_first' else char + digits\n    return [token(char, count) for char, count in groups]\n"
+      }
+    ]
+  },
+  "experiment_022": {
+    "files": {
+      "implementation.py": "import copy\nimport csv\nfrom datetime import datetime, timezone\nfrom decimal import Decimal, ROUND_HALF_EVEN, ROUND_HALF_UP, ROUND_FLOOR, ROUND_DOWN, ROUND_CEILING\nimport io\nimport math\nimport re\nimport unicodedata\nfrom urllib.parse import quote, quote_plus\nimport zlib\ndef adapt(value):\n    settings = {'algorithm': 'adler32', 'case': 'lower'}\n    rounding = ROUND_HALF_EVEN if settings.get('rounding') == 'even' else ROUND_HALF_UP\n    data = value.encode('utf-8')\n    number = zlib.crc32(data) if settings['algorithm'] == 'crc32' else zlib.adler32(data)\n    return format(number & 4294967295, '08X' if settings['case'] == 'upper' else '08x')\n"
+    },
+    "wrong_files": {
+      "implementation.py": "import copy\nimport csv\nfrom datetime import datetime, timezone\nfrom decimal import Decimal, ROUND_HALF_EVEN, ROUND_HALF_UP, ROUND_FLOOR, ROUND_DOWN, ROUND_CEILING\nimport io\nimport math\nimport re\nimport unicodedata\nfrom urllib.parse import quote, quote_plus\nimport zlib\ndef adapt(value):\n    settings = {'algorithm': 'crc32', 'case': 'lower'}\n    rounding = ROUND_HALF_EVEN if settings.get('rounding') == 'even' else ROUND_HALF_UP\n    data = value.encode('utf-8')\n    number = zlib.crc32(data) if settings['algorithm'] == 'crc32' else zlib.adler32(data)\n    return format(number & 4294967295, '08X' if settings['case'] == 'upper' else '08x')\n"
+    },
+    "wrong_variants": [
+      {
+        "implementation.py": "import copy\nimport csv\nfrom datetime import datetime, timezone\nfrom decimal import Decimal, ROUND_HALF_EVEN, ROUND_HALF_UP, ROUND_FLOOR, ROUND_DOWN, ROUND_CEILING\nimport io\nimport math\nimport re\nimport unicodedata\nfrom urllib.parse import quote, quote_plus\nimport zlib\ndef adapt(value):\n    settings = {'algorithm': 'crc32', 'case': 'upper'}\n    rounding = ROUND_HALF_EVEN if settings.get('rounding') == 'even' else ROUND_HALF_UP\n    data = value.encode('utf-8')\n    number = zlib.crc32(data) if settings['algorithm'] == 'crc32' else zlib.adler32(data)\n    return format(number & 4294967295, '08X' if settings['case'] == 'upper' else '08x')\n"
+      },
+      {
+        "implementation.py": "import copy\nimport csv\nfrom datetime import datetime, timezone\nfrom decimal import Decimal, ROUND_HALF_EVEN, ROUND_HALF_UP, ROUND_FLOOR, ROUND_DOWN, ROUND_CEILING\nimport io\nimport math\nimport re\nimport unicodedata\nfrom urllib.parse import quote, quote_plus\nimport zlib\ndef adapt(value):\n    settings = {'algorithm': 'adler32', 'case': 'upper'}\n    rounding = ROUND_HALF_EVEN if settings.get('rounding') == 'even' else ROUND_HALF_UP\n    data = value.encode('utf-8')\n    number = zlib.crc32(data) if settings['algorithm'] == 'crc32' else zlib.adler32(data)\n    return format(number & 4294967295, '08X' if settings['case'] == 'upper' else '08x')\n"
+      }
+    ]
+  },
+  "experiment_023": {
+    "files": {
+      "implementation.py": "import copy\nimport csv\nfrom datetime import datetime, timezone\nfrom decimal import Decimal, ROUND_HALF_EVEN, ROUND_HALF_UP, ROUND_FLOOR, ROUND_DOWN, ROUND_CEILING\nimport io\nimport math\nimport re\nimport unicodedata\nfrom urllib.parse import quote, quote_plus\nimport zlib\ndef adapt(value):\n    settings = {'winner': 'last', 'case': 'exact'}\n    rounding = ROUND_HALF_EVEN if settings.get('rounding') == 'even' else ROUND_HALF_UP\n    result = []\n    seen = set()\n    sequence = reversed(value) if settings['winner'] == 'last' else value\n    for item in sequence:\n        key = item.casefold() if settings['case'] == 'fold' else item\n        if key not in seen:\n            seen.add(key)\n            result.append(item)\n    return list(reversed(result)) if settings['winner'] == 'last' else result\n"
+    },
+    "wrong_files": {
+      "implementation.py": "import copy\nimport csv\nfrom datetime import datetime, timezone\nfrom decimal import Decimal, ROUND_HALF_EVEN, ROUND_HALF_UP, ROUND_FLOOR, ROUND_DOWN, ROUND_CEILING\nimport io\nimport math\nimport re\nimport unicodedata\nfrom urllib.parse import quote, quote_plus\nimport zlib\ndef adapt(value):\n    settings = {'winner': 'first', 'case': 'exact'}\n    rounding = ROUND_HALF_EVEN if settings.get('rounding') == 'even' else ROUND_HALF_UP\n    result = []\n    seen = set()\n    sequence = reversed(value) if settings['winner'] == 'last' else value\n    for item in sequence:\n        key = item.casefold() if settings['case'] == 'fold' else item\n        if key not in seen:\n            seen.add(key)\n            result.append(item)\n    return list(reversed(result)) if settings['winner'] == 'last' else result\n"
+    },
+    "wrong_variants": [
+      {
+        "implementation.py": "import copy\nimport csv\nfrom datetime import datetime, timezone\nfrom decimal import Decimal, ROUND_HALF_EVEN, ROUND_HALF_UP, ROUND_FLOOR, ROUND_DOWN, ROUND_CEILING\nimport io\nimport math\nimport re\nimport unicodedata\nfrom urllib.parse import quote, quote_plus\nimport zlib\ndef adapt(value):\n    settings = {'winner': 'first', 'case': 'fold'}\n    rounding = ROUND_HALF_EVEN if settings.get('rounding') == 'even' else ROUND_HALF_UP\n    result = []\n    seen = set()\n    sequence = reversed(value) if settings['winner'] == 'last' else value\n    for item in sequence:\n        key = item.casefold() if settings['case'] == 'fold' else item\n        if key not in seen:\n            seen.add(key)\n            result.append(item)\n    return list(reversed(result)) if settings['winner'] == 'last' else result\n"
+      },
+      {
+        "implementation.py": "import copy\nimport csv\nfrom datetime import datetime, timezone\nfrom decimal import Decimal, ROUND_HALF_EVEN, ROUND_HALF_UP, ROUND_FLOOR, ROUND_DOWN, ROUND_CEILING\nimport io\nimport math\nimport re\nimport unicodedata\nfrom urllib.parse import quote, quote_plus\nimport zlib\ndef adapt(value):\n    settings = {'winner': 'last', 'case': 'fold'}\n    rounding = ROUND_HALF_EVEN if settings.get('rounding') == 'even' else ROUND_HALF_UP\n    result = []\n    seen = set()\n    sequence = reversed(value) if settings['winner'] == 'last' else value\n    for item in sequence:\n        key = item.casefold() if settings['case'] == 'fold' else item\n        if key not in seen:\n            seen.add(key)\n            result.append(item)\n    return list(reversed(result)) if settings['winner'] == 'last' else result\n"
+      }
+    ]
+  },
+  "experiment_024": {
+    "files": {
+      "implementation.py": "import copy\nimport csv\nfrom datetime import datetime, timezone\nfrom decimal import Decimal, ROUND_HALF_EVEN, ROUND_HALF_UP, ROUND_FLOOR, ROUND_DOWN, ROUND_CEILING\nimport io\nimport math\nimport re\nimport unicodedata\nfrom urllib.parse import quote, quote_plus\nimport zlib\ndef adapt(value):\n    settings = {'match': 'prefix', 'case': 'fold'}\n    rounding = ROUND_HALF_EVEN if settings.get('rounding') == 'even' else ROUND_HALF_UP\n    normalize = str.casefold if settings['case'] == 'fold' else lambda text: text\n    query = normalize(value['query'])\n    return [text for text in value['items'] if (normalize(text).startswith(query) if settings['match'] == 'prefix' else query in normalize(text))]\n"
+    },
+    "wrong_files": {
+      "implementation.py": "import copy\nimport csv\nfrom datetime import datetime, timezone\nfrom decimal import Decimal, ROUND_HALF_EVEN, ROUND_HALF_UP, ROUND_FLOOR, ROUND_DOWN, ROUND_CEILING\nimport io\nimport math\nimport re\nimport unicodedata\nfrom urllib.parse import quote, quote_plus\nimport zlib\ndef adapt(value):\n    settings = {'match': 'prefix', 'case': 'exact'}\n    rounding = ROUND_HALF_EVEN if settings.get('rounding') == 'even' else ROUND_HALF_UP\n    normalize = str.casefold if settings['case'] == 'fold' else lambda text: text\n    query = normalize(value['query'])\n    return [text for text in value['items'] if (normalize(text).startswith(query) if settings['match'] == 'prefix' else query in normalize(text))]\n"
+    },
+    "wrong_variants": [
+      {
+        "implementation.py": "import copy\nimport csv\nfrom datetime import datetime, timezone\nfrom decimal import Decimal, ROUND_HALF_EVEN, ROUND_HALF_UP, ROUND_FLOOR, ROUND_DOWN, ROUND_CEILING\nimport io\nimport math\nimport re\nimport unicodedata\nfrom urllib.parse import quote, quote_plus\nimport zlib\ndef adapt(value):\n    settings = {'match': 'substring', 'case': 'exact'}\n    rounding = ROUND_HALF_EVEN if settings.get('rounding') == 'even' else ROUND_HALF_UP\n    normalize = str.casefold if settings['case'] == 'fold' else lambda text: text\n    query = normalize(value['query'])\n    return [text for text in value['items'] if (normalize(text).startswith(query) if settings['match'] == 'prefix' else query in normalize(text))]\n"
+      },
+      {
+        "implementation.py": "import copy\nimport csv\nfrom datetime import datetime, timezone\nfrom decimal import Decimal, ROUND_HALF_EVEN, ROUND_HALF_UP, ROUND_FLOOR, ROUND_DOWN, ROUND_CEILING\nimport io\nimport math\nimport re\nimport unicodedata\nfrom urllib.parse import quote, quote_plus\nimport zlib\ndef adapt(value):\n    settings = {'match': 'substring', 'case': 'fold'}\n    rounding = ROUND_HALF_EVEN if settings.get('rounding') == 'even' else ROUND_HALF_UP\n    normalize = str.casefold if settings['case'] == 'fold' else lambda text: text\n    query = normalize(value['query'])\n    return [text for text in value['items'] if (normalize(text).startswith(query) if settings['match'] == 'prefix' else query in normalize(text))]\n"
+      }
+    ]
+  },
+  "experiment_025": {
+    "files": {
+      "implementation.py": "import copy\nimport csv\nfrom datetime import datetime, timezone\nfrom decimal import Decimal, ROUND_HALF_EVEN, ROUND_HALF_UP, ROUND_FLOOR, ROUND_DOWN, ROUND_CEILING\nimport io\nimport math\nimport re\nimport unicodedata\nfrom urllib.parse import quote, quote_plus\nimport zlib\ndef adapt(value):\n    settings = {'width': 5, 'boundary': 'previous'}\n    rounding = ROUND_HALF_EVEN if settings.get('rounding') == 'even' else ROUND_HALF_UP\n    counts = {}\n    width = settings['width']\n    for number in value:\n        bucket = math.floor(number / width) if settings['boundary'] == 'floor' else math.ceil(number / width) - 1\n        lower = bucket * width\n        counts[lower] = counts.get(lower, 0) + 1\n    return [[k, v] for k, v in sorted(counts.items())]\n"
+    },
+    "wrong_files": {
+      "implementation.py": "import copy\nimport csv\nfrom datetime import datetime, timezone\nfrom decimal import Decimal, ROUND_HALF_EVEN, ROUND_HALF_UP, ROUND_FLOOR, ROUND_DOWN, ROUND_CEILING\nimport io\nimport math\nimport re\nimport unicodedata\nfrom urllib.parse import quote, quote_plus\nimport zlib\ndef adapt(value):\n    settings = {'width': 5, 'boundary': 'floor'}\n    rounding = ROUND_HALF_EVEN if settings.get('rounding') == 'even' else ROUND_HALF_UP\n    counts = {}\n    width = settings['width']\n    for number in value:\n        bucket = math.floor(number / width) if settings['boundary'] == 'floor' else math.ceil(number / width) - 1\n        lower = bucket * width\n        counts[lower] = counts.get(lower, 0) + 1\n    return [[k, v] for k, v in sorted(counts.items())]\n"
+    },
+    "wrong_variants": [
+      {
+        "implementation.py": "import copy\nimport csv\nfrom datetime import datetime, timezone\nfrom decimal import Decimal, ROUND_HALF_EVEN, ROUND_HALF_UP, ROUND_FLOOR, ROUND_DOWN, ROUND_CEILING\nimport io\nimport math\nimport re\nimport unicodedata\nfrom urllib.parse import quote, quote_plus\nimport zlib\ndef adapt(value):\n    settings = {'width': 10, 'boundary': 'floor'}\n    rounding = ROUND_HALF_EVEN if settings.get('rounding') == 'even' else ROUND_HALF_UP\n    counts = {}\n    width = settings['width']\n    for number in value:\n        bucket = math.floor(number / width) if settings['boundary'] == 'floor' else math.ceil(number / width) - 1\n        lower = bucket * width\n        counts[lower] = counts.get(lower, 0) + 1\n    return [[k, v] for k, v in sorted(counts.items())]\n"
+      },
+      {
+        "implementation.py": "import copy\nimport csv\nfrom datetime import datetime, timezone\nfrom decimal import Decimal, ROUND_HALF_EVEN, ROUND_HALF_UP, ROUND_FLOOR, ROUND_DOWN, ROUND_CEILING\nimport io\nimport math\nimport re\nimport unicodedata\nfrom urllib.parse import quote, quote_plus\nimport zlib\ndef adapt(value):\n    settings = {'width': 10, 'boundary': 'previous'}\n    rounding = ROUND_HALF_EVEN if settings.get('rounding') == 'even' else ROUND_HALF_UP\n    counts = {}\n    width = settings['width']\n    for number in value:\n        bucket = math.floor(number / width) if settings['boundary'] == 'floor' else math.ceil(number / width) - 1\n        lower = bucket * width\n        counts[lower] = counts.get(lower, 0) + 1\n    return [[k, v] for k, v in sorted(counts.items())]\n"
+      }
+    ]
   }
 }

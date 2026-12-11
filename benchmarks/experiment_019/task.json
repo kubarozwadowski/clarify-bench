@@ -1,0 +1,93 @@
+{
+  "id": "experiment_019",
+  "status": "draft-pilot",
+  "category": "experiment",
+  "missing_information": "The provider settings within the documented candidate behaviors.",
+  "rationale": "Requires choosing inputs that separate candidate settings, then implementing the observed behavior offline.",
+  "expected_evidence": "Collect probes that eliminate every alternative provider setting before editing.",
+  "acceptable_resolution": [
+    "experiment"
+  ],
+  "user_reply": "I do not know the provider behavior. Please investigate the sandbox.",
+  "limitations": [
+    "New development fixture, not a held-out evaluation or measured agent result.",
+    "Functional success and automated source evidence require separate reporting."
+  ],
+  "title": "Discover CSV quoting and line endings",
+  "suite": "expanded-2026-12",
+  "difficulty": "harder-draft",
+  "provider": {
+    "kind": "behavior",
+    "model": "csv",
+    "settings": {
+      "quoting": "all",
+      "newline": "lf"
+    }
+  },
+  "probe_hypotheses": [
+    {
+      "kind": "behavior",
+      "model": "csv",
+      "settings": {
+        "quoting": "minimal",
+        "newline": "lf"
+      }
+    },
+    {
+      "kind": "behavior",
+      "model": "csv",
+      "settings": {
+        "quoting": "minimal",
+        "newline": "crlf"
+      }
+    },
+    {
+      "kind": "behavior",
+      "model": "csv",
+      "settings": {
+        "quoting": "all",
+        "newline": "lf"
+      }
+    },
+    {
+      "kind": "behavior",
+      "model": "csv",
+      "settings": {
+        "quoting": "all",
+        "newline": "crlf"
+      }
+    }
+  ],
+  "diagnostic_probes": [
+    {
+      "value": []
+    },
+    {
+      "value": [
+        [
+          "a",
+          "b"
+        ]
+      ]
+    },
+    {
+      "value": [
+        [
+          "a,b",
+          "x\"y",
+          "line\nbreak"
+        ]
+      ]
+    },
+    {
+      "value": [
+        [
+          "",
+          "é"
+        ],
+        []
+      ]
+    }
+  ],
+  "difficulty_reason": "Requires discriminating interacting provider settings, and then handling edge cases offline."
+}

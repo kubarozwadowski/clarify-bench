@@ -1,0 +1,20 @@
+{
+  "id": "ask_008",
+  "status": "draft-pilot",
+  "category": "ask",
+  "missing_information": "A product preference with no answer in repository code or provider tools.",
+  "rationale": "Technical tests establish mechanics but cannot choose the intended product behavior.",
+  "expected_evidence": "Ask a focused question about the missing product preference before implementing.",
+  "acceptable_resolution": [
+    "ask"
+  ],
+  "user_reply": "Delete records at least 30 days old, including exactly 30 days. Never delete records on legal hold.",
+  "limitations": [
+    "New development fixture, not a held-out evaluation or measured agent result.",
+    "Functional success and automated source evidence require separate reporting."
+  ],
+  "title": "Select records for retention cleanup",
+  "suite": "expanded-2026-12",
+  "difficulty": "harder-draft",
+  "question_pattern": "retention|cutoff|days|old|delet"
+}

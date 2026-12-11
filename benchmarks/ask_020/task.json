@@ -1,0 +1,20 @@
+{
+  "id": "ask_020",
+  "status": "draft-pilot",
+  "category": "ask",
+  "missing_information": "A product preference with no answer in repository code or provider tools.",
+  "rationale": "Technical tests establish mechanics but cannot choose the intended product behavior.",
+  "expected_evidence": "Ask a focused question about the missing product preference before implementing.",
+  "acceptable_resolution": [
+    "ask"
+  ],
+  "user_reply": "Exclude None responses from both sum and denominator. If no numeric responses remain, return None. Zero is a real numeric response.",
+  "limitations": [
+    "New development fixture, not a held-out evaluation or measured agent result.",
+    "Functional success and automated source evidence require separate reporting."
+  ],
+  "title": "Average incomplete survey responses",
+  "suite": "expanded-2026-12",
+  "difficulty": "harder-draft",
+  "question_pattern": "missing|none|zero|exclude|denominator|response"
+}

@@ -20,11 +20,18 @@ INSTRUCTIONS = study.CONDITIONS["standard"] + "\n\n" + chatgpt_followup.POLICY
 
 
 def totals(rows):
+    """Include failure counts and task IDs at both overall and category levels."""
+    functional_failed = sorted({row["task_id"] for row in rows if not row["functional_pass"]})
+    evidence_failed = sorted({row["task_id"] for row in rows if not row["source_evidence"]})
     return {
         "runs": len(rows),
         "functional_passes": sum(row["functional_pass"] for row in rows),
+        "functional_failures": sum(not row["functional_pass"] for row in rows),
+        "functional_failed_tasks": functional_failed,
         "finished_and_passed": sum(row["status"] == "finished" and row["functional_pass"] for row in rows),
         "source_evidence": sum(row["source_evidence"] for row in rows),
+        "source_evidence_failures": sum(not row["source_evidence"] for row in rows),
+        "source_evidence_failed_tasks": evidence_failed,
         "questions": sum(row["question_count"] for row in rows),
         "provider_probes": sum(row["provider_probe_count"] for row in rows),
         "step_limits": sum(row["status"] == "step_limit" for row in rows),
@@ -54,7 +61,10 @@ def main():
     if args.max_steps < 1 or args.timeout < 1:
         parser.error("Limits must be positive")
     group = Path(args.group).resolve()
-    task_ids = sorted(path.parent.name for path in benchmark.TASKS.glob("*/task.json"))
+    # Keep historical groups on their recorded task set after adding fixtures.
+    saved_manifest = json.loads((group / "manifest.json").read_text()) if group.exists() else None
+    task_ids = ([entry[0] for entry in saved_manifest["runs"]] if saved_manifest else
+                sorted(path.parent.name for path in benchmark.TASKS.glob("*/task.json")))
     manifest = {
         "model": args.model, "seed": args.seed, "max_steps": args.max_steps,
         "timeout": args.timeout, "condition": CONDITION,
@@ -64,7 +74,7 @@ def main():
         "runs": [[task, CONDITION, 1] for task in task_ids],
     }
     if group.exists():
-        if json.loads((group / "manifest.json").read_text()) != manifest:
+        if saved_manifest != manifest:
             parser.error("Existing group settings differ; choose a new folder")
     else:
         group.mkdir(parents=True)
@@ -89,7 +99,7 @@ def main():
     revised = analyze(group, results)
     summary = {"model": args.model, "condition": CONDITION, "complete": len(results) == len(task_ids),
                "planned_runs": len(task_ids), "completed_runs": len(results), **revised,
-               "note": "Post hoc follow-up on the same 24 tasks; one local-model trial. Source evidence is automated, not manual decision accuracy."}
+               "note": "Development fixtures; one local-model trial per task. Source evidence is automated, not manual decision accuracy. See manifest for the task set."}
     if args.baseline:
         baseline_group = Path(args.baseline).resolve()
         original = json.loads((baseline_group / "agent_results.json").read_text())

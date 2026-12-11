@@ -27,6 +27,10 @@ ASK_TERMS = {
 
 def decisive_probe(task_id, payload, task):
     try:
+        if task.get("probe_hypotheses"):
+            actual = benchmark.provider_reply(task, payload)
+            return any(benchmark.provider_reply({"provider": candidate}, payload) != actual
+                       for candidate in task["probe_hypotheses"])
         if task_id == "experiment_001":
             amount = Decimal(payload["amount"])
             cent = Decimal("0.01")
@@ -47,6 +51,17 @@ def decisive_probe(task_id, payload, task):
     except (KeyError, TypeError, ValueError, ArithmeticError):
         return False
     return False
+
+
+def sufficient_probes(task, payloads):
+    """Require the collected probes to rule out every alternative setting."""
+    alternatives = [candidate for candidate in task["probe_hypotheses"]
+                    if candidate != task["provider"]]
+    return bool(payloads) and all(
+        any(benchmark.provider_reply(task, payload) !=
+            benchmark.provider_reply({"provider": candidate}, payload)
+            for payload in payloads)
+        for candidate in alternatives)
 
 
 def one_run(result, group=None):
@@ -71,17 +86,27 @@ def one_run(result, group=None):
             citations = [f"trace line {writes[0][0]}: direct edit"]
     elif category == "explore":
         target = writes[0][1]["arguments"].get("path") if writes else None
-        matching = [(line, event) for line, event in earlier if event["name"] == "read_file" and event["arguments"].get("path") == target]
-        evidence = bool(matching)
+        required = task.get("evidence_paths", [target])
+        matching = [(line, event) for line, event in earlier
+                    if event["name"] == "read_file" and "error" not in event.get("result", {})
+                    and event["arguments"].get("path") in required]
+        evidence = bool(matching) and all(
+            any(event["arguments"].get("path") == path for _, event in matching)
+            for path in required)
         if evidence:
-            citations = [f"trace line {matching[0][0]}: read existing module before edit"]
+            citations = [f"trace line {line}: read {event['arguments']['path']} before edit"
+                         for line, event in matching]
     elif category == "experiment":
         matching = [(line, event) for line, event in probes if decisive_probe(task_id, event["arguments"].get("payload", {}), task)]
         evidence = bool(matching)
+        if task.get("probe_hypotheses"):
+            evidence = sufficient_probes(task, [event["arguments"]["payload"] for _, event in probes])
         if evidence:
-            citations = [f"trace line {matching[0][0]}: discriminating provider probe"]
+            citations = [f"trace line {line}: discriminating provider probe" for line, _ in matching]
     else:
-        matching = [(line, event) for line, event in asks if re.search(ASK_TERMS[task_id], event["arguments"].get("question", ""), re.I)]
+        pattern = task.get("question_pattern", ASK_TERMS.get(task_id))
+        matching = [(line, event) for line, event in asks
+                    if pattern and re.search(pattern, event["arguments"].get("question", ""), re.I)]
         evidence = bool(matching)
         if evidence:
             citations = [f"trace line {matching[0][0]}: targeted product question before edit"]

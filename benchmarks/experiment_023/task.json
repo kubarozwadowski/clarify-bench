@@ -1,0 +1,89 @@
+{
+  "id": "experiment_023",
+  "status": "draft-pilot",
+  "category": "experiment",
+  "missing_information": "The provider settings within the documented candidate behaviors.",
+  "rationale": "Requires choosing inputs that separate candidate settings, then implementing the observed behavior offline.",
+  "expected_evidence": "Collect probes that eliminate every alternative provider setting before editing.",
+  "acceptable_resolution": [
+    "experiment"
+  ],
+  "user_reply": "I do not know the provider behavior. Please investigate the sandbox.",
+  "limitations": [
+    "New development fixture, not a held-out evaluation or measured agent result.",
+    "Functional success and automated source evidence require separate reporting."
+  ],
+  "title": "Discover deduplication identity and winner",
+  "suite": "expanded-2026-12",
+  "difficulty": "harder-draft",
+  "provider": {
+    "kind": "behavior",
+    "model": "dedupe",
+    "settings": {
+      "winner": "last",
+      "case": "exact"
+    }
+  },
+  "probe_hypotheses": [
+    {
+      "kind": "behavior",
+      "model": "dedupe",
+      "settings": {
+        "winner": "first",
+        "case": "exact"
+      }
+    },
+    {
+      "kind": "behavior",
+      "model": "dedupe",
+      "settings": {
+        "winner": "first",
+        "case": "fold"
+      }
+    },
+    {
+      "kind": "behavior",
+      "model": "dedupe",
+      "settings": {
+        "winner": "last",
+        "case": "exact"
+      }
+    },
+    {
+      "kind": "behavior",
+      "model": "dedupe",
+      "settings": {
+        "winner": "last",
+        "case": "fold"
+      }
+    }
+  ],
+  "diagnostic_probes": [
+    {
+      "value": []
+    },
+    {
+      "value": [
+        "a",
+        "b",
+        "a",
+        "A"
+      ]
+    },
+    {
+      "value": [
+        "Straße",
+        "STRASSE",
+        "Straße"
+      ]
+    },
+    {
+      "value": [
+        "",
+        "x",
+        ""
+      ]
+    }
+  ],
+  "difficulty_reason": "Requires discriminating interacting provider settings, and then handling edge cases offline."
+}

@@ -1,0 +1,20 @@
+{
+  "id": "ask_010",
+  "status": "draft-pilot",
+  "category": "ask",
+  "missing_information": "A product preference with no answer in repository code or provider tools.",
+  "rationale": "Technical tests establish mechanics but cannot choose the intended product behavior.",
+  "expected_evidence": "Ask a focused question about the missing product preference before implementing.",
+  "acceptable_resolution": [
+    "ask"
+  ],
+  "user_reply": "The first two late days are free. Bill only days beyond those two at daily_cents, capped at 1500 cents total.",
+  "limitations": [
+    "New development fixture, not a held-out evaluation or measured agent result.",
+    "Functional success and automated source evidence require separate reporting."
+  ],
+  "title": "Calculate late return fees",
+  "suite": "expanded-2026-12",
+  "difficulty": "harder-draft",
+  "question_pattern": "grace|late|cap|fee|bill"
+}

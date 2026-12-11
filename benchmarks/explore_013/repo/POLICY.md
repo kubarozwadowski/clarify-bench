@@ -1,0 +1,1 @@
+Look for the service key, then wildcard *, then service_default. Presence, not truthiness, selects an override. None means unlimited and is returned unchanged. Clamp numeric timeouts using MIN_TIMEOUT and MAX_TIMEOUT.

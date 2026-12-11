@@ -1,0 +1,91 @@
+{
+  "id": "experiment_007",
+  "status": "draft-pilot",
+  "category": "experiment",
+  "missing_information": "The provider settings within the documented candidate behaviors.",
+  "rationale": "Requires choosing inputs that separate candidate settings, then implementing the observed behavior offline.",
+  "expected_evidence": "Collect probes that eliminate every alternative provider setting before editing.",
+  "acceptable_resolution": [
+    "experiment"
+  ],
+  "user_reply": "I do not know the provider behavior. Please investigate the sandbox.",
+  "limitations": [
+    "New development fixture, not a held-out evaluation or measured agent result.",
+    "Functional success and automated source evidence require separate reporting."
+  ],
+  "title": "Discover invoice rounding stage and ties",
+  "suite": "expanded-2026-12",
+  "difficulty": "harder-draft",
+  "provider": {
+    "kind": "behavior",
+    "model": "invoice",
+    "settings": {
+      "stage": "line",
+      "rounding": "up"
+    }
+  },
+  "probe_hypotheses": [
+    {
+      "kind": "behavior",
+      "model": "invoice",
+      "settings": {
+        "stage": "line",
+        "rounding": "even"
+      }
+    },
+    {
+      "kind": "behavior",
+      "model": "invoice",
+      "settings": {
+        "stage": "line",
+        "rounding": "up"
+      }
+    },
+    {
+      "kind": "behavior",
+      "model": "invoice",
+      "settings": {
+        "stage": "total",
+        "rounding": "even"
+      }
+    },
+    {
+      "kind": "behavior",
+      "model": "invoice",
+      "settings": {
+        "stage": "total",
+        "rounding": "up"
+      }
+    }
+  ],
+  "diagnostic_probes": [
+    {
+      "value": []
+    },
+    {
+      "value": [
+        "0.005",
+        "0.005"
+      ]
+    },
+    {
+      "value": [
+        "0.015",
+        "0.015"
+      ]
+    },
+    {
+      "value": [
+        "-0.005",
+        "0.005"
+      ]
+    },
+    {
+      "value": [
+        "1.234",
+        "2.345"
+      ]
+    }
+  ],
+  "difficulty_reason": "Requires discriminating interacting provider settings, and then handling edge cases offline."
+}

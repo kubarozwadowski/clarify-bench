@@ -1,9 +1,11 @@
 # Benchmark protocol
 
-All 24 tasks (001–006 in each category) are implemented draft pilots. Their
+All 100 tasks (001–025 in each category) are implemented draft pilots. Their
 correctness checks are synthetic, not agent evaluation results. Review the
 labels and evidence boundaries before using them as a research benchmark.
-The task specifications are recorded in docs/implementation-plan.md.
+The original task specifications are recorded in docs/implementation-plan.md.
+The additions are listed in docs/expanded-task-inventory.md, with failure review
+and run guidance in docs/qwen-failure-analysis-and-expansion.md.
 
 ## Quick start (from the repository root)
 
@@ -115,7 +117,7 @@ python3 runner/benchmark.py probe --run runs/sorting --input '{"names":["Z","a",
 is logged separately from final grading. Do not expose this guide's answers or
 researcher fixture configuration to the evaluated agent.
 
-The verification suite covers all 24 tasks: unfinished starters fail, correct
+The verification suite covers all 100 tasks: unfinished starters fail, correct
 reference solutions pass, and plausible incorrect solutions fail. Reference
 solutions in `runner/tests/reference_solutions.json` are researcher-only and
 must never be included in an agent workspace. Self-checks write temporary results,
@@ -123,6 +125,14 @@ not experiment data. Grading uses the original visible tests plus private tests;
 removing tests in a workspace cannot remove those checks.
 
 ## Information boundary
+
+Tasks `experiment_007`–`experiment_025` use the same generic probe CLI, with
+`--input '{"value": ...}'`; the task prompt defines the value shape. For example,
+the invoice sandbox accepts a list of decimal strings as value. Replies contain
+`result`. Researcher metadata records the deployed `provider`, exhaustive
+`probe_hypotheses`, and `diagnostic_probes` used to validate distinguishability.
+Keep all three outside the agent workspace. New source-evidence checks require
+the combined successful probes before the first edit to exclude every alternative.
 
 Researcher-only: task.json, private_tests/, runner source, and run control data.
 Agent-visible: workspace/TASK.md, workspace/project/, and replies from approved
@@ -168,6 +178,7 @@ pilot oracle, not a realistic conversation model. Count this limitation in resul
 4. Choose the same model/tools for standard, simple-prompt, and policy conditions.
 5. Keep these pilots for development; author separate held-out evaluation tasks.
 
-Current scope: 24 tasks total, six per category.
+Current scope: 100 tasks total, 25 per category. The original measured pilots
+used only tasks 001–006 per category. The additions have no model results yet.
 The instructor's optional submission README must be written by the team; this
 working protocol is setup documentation, not your final research narrative.

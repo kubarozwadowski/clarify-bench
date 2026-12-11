@@ -1,0 +1,1 @@
+Return [status, body] using error_status("conflict") and error_body. Add current_version inside the error object only when version is not None, including zero. Keep the exact existing envelope and identifier conversion.

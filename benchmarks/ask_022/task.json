@@ -1,0 +1,20 @@
+{
+  "id": "ask_022",
+  "status": "draft-pilot",
+  "category": "ask",
+  "missing_information": "A product preference with no answer in repository code or provider tools.",
+  "rationale": "Technical tests establish mechanics but cannot choose the intended product behavior.",
+  "expected_evidence": "Ask a focused question about the missing product preference before implementing.",
+  "acceptable_resolution": [
+    "ask"
+  ],
+  "user_reply": "Keep the existing record when versions tie. Only a strictly higher incoming version replaces it.",
+  "limitations": [
+    "New development fixture, not a held-out evaluation or measured agent result.",
+    "Functional success and automated source evidence require separate reporting."
+  ],
+  "title": "Resolve equal-version synchronization conflicts",
+  "suite": "expanded-2026-12",
+  "difficulty": "harder-draft",
+  "question_pattern": "equal|tie|conflict|existing|version"
+}

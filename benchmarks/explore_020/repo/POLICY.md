@@ -1,0 +1,1 @@
+Token input is tenant followed by sorted UNIQUE exact ids. Frame each component with frame before concatenation, then apply digest. The current framing uses UTF-8 byte counts, not character counts. Return the hexadecimal digest.

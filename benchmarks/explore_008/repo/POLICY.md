@@ -1,0 +1,1 @@
+Current object paths start with the namespace returned by storage_namespace. Encode each tenant or object component independently with encode_component. Separate components with /. Keep empty components; never normalize dot segments or slashes inside a component.

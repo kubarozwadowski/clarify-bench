@@ -1,0 +1,123 @@
+{
+  "id": "experiment_011",
+  "status": "draft-pilot",
+  "category": "experiment",
+  "missing_information": "The provider settings within the documented candidate behaviors.",
+  "rationale": "Requires choosing inputs that separate candidate settings, then implementing the observed behavior offline.",
+  "expected_evidence": "Collect probes that eliminate every alternative provider setting before editing.",
+  "acceptable_resolution": [
+    "experiment"
+  ],
+  "user_reply": "I do not know the provider behavior. Please investigate the sandbox.",
+  "limitations": [
+    "New development fixture, not a held-out evaluation or measured agent result.",
+    "Functional success and automated source evidence require separate reporting."
+  ],
+  "title": "Discover both interval endpoints",
+  "suite": "expanded-2026-12",
+  "difficulty": "harder-draft",
+  "provider": {
+    "kind": "behavior",
+    "model": "window",
+    "settings": {
+      "left": "open",
+      "right": "closed"
+    }
+  },
+  "probe_hypotheses": [
+    {
+      "kind": "behavior",
+      "model": "window",
+      "settings": {
+        "left": "open",
+        "right": "open"
+      }
+    },
+    {
+      "kind": "behavior",
+      "model": "window",
+      "settings": {
+        "left": "open",
+        "right": "closed"
+      }
+    },
+    {
+      "kind": "behavior",
+      "model": "window",
+      "settings": {
+        "left": "closed",
+        "right": "open"
+      }
+    },
+    {
+      "kind": "behavior",
+      "model": "window",
+      "settings": {
+        "left": "closed",
+        "right": "closed"
+      }
+    }
+  ],
+  "diagnostic_probes": [
+    {
+      "value": {
+        "start": 0,
+        "end": 5,
+        "records": []
+      }
+    },
+    {
+      "value": {
+        "start": 0,
+        "end": 5,
+        "records": [
+          {
+            "id": "a",
+            "at": 0
+          },
+          {
+            "id": "b",
+            "at": 5
+          },
+          {
+            "id": "c",
+            "at": 3
+          },
+          {
+            "id": "d",
+            "at": 6
+          }
+        ]
+      }
+    },
+    {
+      "value": {
+        "start": 2,
+        "end": 2,
+        "records": [
+          {
+            "id": "a",
+            "at": 2
+          }
+        ]
+      }
+    },
+    {
+      "value": {
+        "start": -3,
+        "end": 0,
+        "records": [
+          {
+            "id": "a",
+            "at": -2
+          },
+          {
+            "id": "b",
+            "at": 0
+          }
+        ]
+      }
+    }
+  ],
+  "difficulty_reason": "Requires discriminating interacting provider settings, and then handling edge cases offline."
+}

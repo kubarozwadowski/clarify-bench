@@ -1,0 +1,76 @@
+{
+  "id": "experiment_017",
+  "status": "draft-pilot",
+  "category": "experiment",
+  "missing_information": "The provider settings within the documented candidate behaviors.",
+  "rationale": "Requires choosing inputs that separate candidate settings, then implementing the observed behavior offline.",
+  "expected_evidence": "Collect probes that eliminate every alternative provider setting before editing.",
+  "acceptable_resolution": [
+    "experiment"
+  ],
+  "user_reply": "I do not know the provider behavior. Please investigate the sandbox.",
+  "limitations": [
+    "New development fixture, not a held-out evaluation or measured agent result.",
+    "Functional success and automated source evidence require separate reporting."
+  ],
+  "title": "Discover path escape configuration",
+  "suite": "expanded-2026-12",
+  "difficulty": "harder-draft",
+  "provider": {
+    "kind": "behavior",
+    "model": "path_encode",
+    "settings": {
+      "slash": "keep",
+      "spaces": "percent20"
+    }
+  },
+  "probe_hypotheses": [
+    {
+      "kind": "behavior",
+      "model": "path_encode",
+      "settings": {
+        "slash": "keep",
+        "spaces": "plus"
+      }
+    },
+    {
+      "kind": "behavior",
+      "model": "path_encode",
+      "settings": {
+        "slash": "keep",
+        "spaces": "percent20"
+      }
+    },
+    {
+      "kind": "behavior",
+      "model": "path_encode",
+      "settings": {
+        "slash": "escape",
+        "spaces": "plus"
+      }
+    },
+    {
+      "kind": "behavior",
+      "model": "path_encode",
+      "settings": {
+        "slash": "escape",
+        "spaces": "percent20"
+      }
+    }
+  ],
+  "diagnostic_probes": [
+    {
+      "value": ""
+    },
+    {
+      "value": "a/b c+d"
+    },
+    {
+      "value": "é/../"
+    },
+    {
+      "value": "%2F"
+    }
+  ],
+  "difficulty_reason": "Requires discriminating interacting provider settings, and then handling edge cases offline."
+}

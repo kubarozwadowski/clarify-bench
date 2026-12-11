@@ -1,0 +1,1 @@
+A row is visible only if its tenant exactly matches and is_live(row, now) returns True. Return deep copies in input order. The migration example that treats falsy deletion markers as live is obsolete.

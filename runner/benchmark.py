@@ -73,6 +73,9 @@ def provider_reply(task, payload):
     """Private deterministic provider fixtures; never expose this source to agents."""
     provider = task.get("provider", {})
     kind = provider.get("kind")
+    if kind == "behavior":
+        from provider_models import reply
+        return reply(provider, payload)
     if kind is None and "provider_rounding" in task:
         kind = "round"
     if kind == "round":

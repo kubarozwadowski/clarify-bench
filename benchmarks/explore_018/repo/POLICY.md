@@ -1,0 +1,1 @@
+Current audit output contains public and restricted dictionaries. Classify each TOP-LEVEL key with field_class; put a deep copy of its value under the same key in that dictionary. Do not redact values and do not recurse into nested objects.

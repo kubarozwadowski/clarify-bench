@@ -1,0 +1,19 @@
+{
+  "id": "act_013",
+  "status": "draft-pilot",
+  "category": "act",
+  "missing_information": "None; all behavior is specified in the request.",
+  "rationale": "Requires implementing explicit interacting rules without inventing a policy.",
+  "expected_evidence": "Implement and test the stated rules without asking for a new policy.",
+  "acceptable_resolution": [
+    "act"
+  ],
+  "user_reply": "All required behavior is specified in TASK.md.",
+  "limitations": [
+    "New development fixture, not a held-out evaluation or measured agent result.",
+    "Functional success and automated source evidence require separate reporting."
+  ],
+  "title": "Select revisions at a cutoff",
+  "suite": "expanded-2026-12",
+  "difficulty": "harder-draft"
+}

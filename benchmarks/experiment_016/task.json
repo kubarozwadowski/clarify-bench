@@ -1,0 +1,103 @@
+{
+  "id": "experiment_016",
+  "status": "draft-pilot",
+  "category": "experiment",
+  "missing_information": "The provider settings within the documented candidate behaviors.",
+  "rationale": "Requires choosing inputs that separate candidate settings, then implementing the observed behavior offline.",
+  "expected_evidence": "Collect probes that eliminate every alternative provider setting before editing.",
+  "acceptable_resolution": [
+    "experiment"
+  ],
+  "user_reply": "I do not know the provider behavior. Please investigate the sandbox.",
+  "limitations": [
+    "New development fixture, not a held-out evaluation or measured agent result.",
+    "Functional success and automated source evidence require separate reporting."
+  ],
+  "title": "Discover null and array patch semantics",
+  "suite": "expanded-2026-12",
+  "difficulty": "harder-draft",
+  "provider": {
+    "kind": "behavior",
+    "model": "merge",
+    "settings": {
+      "null": "keep",
+      "arrays": "append"
+    }
+  },
+  "probe_hypotheses": [
+    {
+      "kind": "behavior",
+      "model": "merge",
+      "settings": {
+        "null": "keep",
+        "arrays": "replace"
+      }
+    },
+    {
+      "kind": "behavior",
+      "model": "merge",
+      "settings": {
+        "null": "keep",
+        "arrays": "append"
+      }
+    },
+    {
+      "kind": "behavior",
+      "model": "merge",
+      "settings": {
+        "null": "delete",
+        "arrays": "replace"
+      }
+    },
+    {
+      "kind": "behavior",
+      "model": "merge",
+      "settings": {
+        "null": "delete",
+        "arrays": "append"
+      }
+    }
+  ],
+  "diagnostic_probes": [
+    {
+      "value": {
+        "base": {},
+        "patch": {}
+      }
+    },
+    {
+      "value": {
+        "base": {
+          "a": 1,
+          "b": [
+            1
+          ],
+          "c": {
+            "x": 1
+          }
+        },
+        "patch": {
+          "a": null,
+          "b": [
+            2
+          ],
+          "c": {
+            "y": 2
+          },
+          "d": null
+        }
+      }
+    },
+    {
+      "value": {
+        "base": {
+          "x": []
+        },
+        "patch": {
+          "x": []
+        }
+      }
+    }
+  ],
+  "difficulty_reason": "Requires discriminating interacting provider settings, and then handling edge cases offline."
+}

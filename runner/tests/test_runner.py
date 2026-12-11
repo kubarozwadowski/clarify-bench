@@ -42,8 +42,8 @@ class RunnerChecks(unittest.TestCase):
         for name, content in files.items():
             (project / name).write_text(content)
 
-    def test_all_24_starters_fail_correct_solutions_pass_and_wrong_solutions_fail(self):
-        self.assertEqual(len(SOLUTIONS), 24)
+    def test_all_starters_fail_correct_solutions_pass_and_wrong_solutions_fail(self):
+        self.assertEqual(len(SOLUTIONS), 100)
         for task, fixture in SOLUTIONS.items():
             with self.subTest(task=task):
                 run, project = self.prepare(task)
@@ -174,11 +174,11 @@ class RunnerChecks(unittest.TestCase):
         _, result = self.call("grade", run=str(run))
         self.assertEqual(result["provider_probe_count"], len(cases))
 
-    def test_all_24_task_metadata_and_reference_inventory_match(self):
+    def test_all_task_metadata_and_reference_inventory_match(self):
         metadata = [json.loads(path.read_text()) for path in (REPO/"benchmarks").glob("*/task.json")]
         self.assertEqual({task["id"] for task in metadata}, set(SOLUTIONS))
         for category in ("act","explore","experiment","ask"):
-            self.assertEqual(sum(task["category"]==category for task in metadata),6)
+            self.assertEqual(sum(task["category"]==category for task in metadata),25)
         required = {"id","status","category","missing_information","rationale","expected_evidence","acceptable_resolution","user_reply","limitations"}
         for task in metadata:
             with self.subTest(task=task["id"]):

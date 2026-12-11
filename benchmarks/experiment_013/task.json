@@ -1,0 +1,89 @@
+{
+  "id": "experiment_013",
+  "status": "draft-pilot",
+  "category": "experiment",
+  "missing_information": "The provider settings within the documented candidate behaviors.",
+  "rationale": "Requires choosing inputs that separate candidate settings, then implementing the observed behavior offline.",
+  "expected_evidence": "Collect probes that eliminate every alternative provider setting before editing.",
+  "acceptable_resolution": [
+    "experiment"
+  ],
+  "user_reply": "I do not know the provider behavior. Please investigate the sandbox.",
+  "limitations": [
+    "New development fixture, not a held-out evaluation or measured agent result.",
+    "Functional success and automated source evidence require separate reporting."
+  ],
+  "title": "Discover natural sorting and case behavior",
+  "suite": "expanded-2026-12",
+  "difficulty": "harder-draft",
+  "provider": {
+    "kind": "behavior",
+    "model": "natural_sort",
+    "settings": {
+      "comparison": "numeric",
+      "case": "exact"
+    }
+  },
+  "probe_hypotheses": [
+    {
+      "kind": "behavior",
+      "model": "natural_sort",
+      "settings": {
+        "comparison": "lexical",
+        "case": "exact"
+      }
+    },
+    {
+      "kind": "behavior",
+      "model": "natural_sort",
+      "settings": {
+        "comparison": "lexical",
+        "case": "fold"
+      }
+    },
+    {
+      "kind": "behavior",
+      "model": "natural_sort",
+      "settings": {
+        "comparison": "numeric",
+        "case": "exact"
+      }
+    },
+    {
+      "kind": "behavior",
+      "model": "natural_sort",
+      "settings": {
+        "comparison": "numeric",
+        "case": "fold"
+      }
+    }
+  ],
+  "diagnostic_probes": [
+    {
+      "value": []
+    },
+    {
+      "value": [
+        "x10",
+        "x2",
+        "Z2",
+        "a1"
+      ]
+    },
+    {
+      "value": [
+        "a02",
+        "a2",
+        "a1"
+      ]
+    },
+    {
+      "value": [
+        "10",
+        "2",
+        "a"
+      ]
+    }
+  ],
+  "difficulty_reason": "Requires discriminating interacting provider settings, and then handling edge cases offline."
+}
