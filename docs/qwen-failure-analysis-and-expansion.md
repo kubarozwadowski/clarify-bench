@@ -92,4 +92,4 @@ Both use the existing local Ollama setup. For a quick new-task trial, use `local
 
 Historical Qwen groups resume on their recorded manifest, even though new groups default to 100 tasks. Do not compare a new 100-task group with a historical 24-task baseline as if they shared the same denominator. Use the same task set, model, settings, tool interface and budget for prompt comparisons, and report original and expanded tasks separately.
 
-No new agent results have been collected. “Harder” describes the authored requirements and evidence boundaries; actual difficulty must be measured. These tasks were designed from known failures and are development fixtures, not held-out evaluation. The fixed simulated-user oracle and single-reviewer trace analysis remain limitations.
+A subsequent [local Qwen run](qwen-expanded-results-2026-12-12.md) measured all 100 tasks. “Harder” describes the authored requirements and evidence boundaries, not a general difficulty claim. These tasks were designed from known failures and are development fixtures, not held-out evaluation. The fixed simulated-user oracle and single-reviewer trace analysis remain limitations.

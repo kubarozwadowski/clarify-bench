@@ -1,6 +1,6 @@
 # Expanded task inventory
 
-The original tasks 001–006 per category are unchanged. Tasks 007–025 add 76 development fixtures, giving 100 tasks total (25 per category). These are authored fixtures, not measured agent outcomes. Harder is a design goal; model difficulty has not yet been measured.
+The original tasks 001–006 per category are unchanged. Tasks 007–025 add 76 development fixtures, giving 100 tasks total (25 per category). These are authored fixtures. A subsequent [local Qwen run](qwen-expanded-results-2026-12-12.md) measured outcomes on all 100 tasks; "harder" remains a design goal rather than a general difficulty claim.
 
 | Task | New request |
 |---|---|

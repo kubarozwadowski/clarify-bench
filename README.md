@@ -25,7 +25,7 @@ These are pilot results. We reused the original tasks for the revision, and the 
 
 ## Tasks
 
-The runnable inventory now contains **100 tasks, 25 per category**. Tasks 001–006 are the original 24 evaluated above; 007–025 add 76 harder development fixtures with no agent results yet. See the [failure review and run instructions](docs/qwen-failure-analysis-and-expansion.md) and [new task inventory](docs/expanded-task-inventory.md). New run groups default to all 100 tasks; historical results still describe only their recorded task sets.
+The runnable inventory now contains **100 tasks, 25 per category**. Tasks 001–006 are the original 24 evaluated above; 007–025 add 76 harder development fixtures. A fresh local Qwen3 14B revised-policy run passed 46 of all 100 tasks, including 29 of the 76 new tasks. See the [100-task Qwen results](docs/qwen-expanded-results-2026-12-12.md), [failure review and run instructions](docs/qwen-failure-analysis-and-expansion.md), and [new task inventory](docs/expanded-task-inventory.md). New run groups default to all 100 tasks; historical results still describe only their recorded task sets.
 
 The local Qwen adapter is in `runner/local_agent.py`. The ChatGPT and Codex follow-up uses `runner/openai_followup.py`. A separate Docker adapter for Claude Code is available in `runner/claude_agent.py`.
 
