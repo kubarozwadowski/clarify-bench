@@ -92,4 +92,42 @@ Both use the existing local Ollama setup. For a quick new-task trial, use `local
 
 Historical Qwen groups resume on their recorded manifest, even though new groups default to 100 tasks. Do not compare a new 100-task group with a historical 24-task baseline as if they shared the same denominator. Use the same task set, model, settings, tool interface and budget for prompt comparisons, and report original and expanded tasks separately.
 
-A subsequent [local Qwen run](qwen-expanded-results-2026-12-12.md) measured all 100 tasks. “Harder” describes the authored requirements and evidence boundaries, not a general difficulty claim. These tasks were designed from known failures and are development fixtures, not held-out evaluation. The fixed simulated-user oracle and single-reviewer trace analysis remain limitations.
+A subsequent [local Qwen run](qwen-expanded-results-2026-12-12.md) measured all 100 tasks with the revised evidence policy. “Harder” describes the authored requirements and evidence boundaries. These development fixtures were designed from known failures. The fixed simulated-user oracle and single-reviewer trace analysis remain limitations.
+
+## Match the GPT run with Qwen
+
+The follow-up uses only the 76 added tasks (007–025 in each category), with
+one run per task under the baseline (`standard`) and original policy
+(`decision_policy`). Both conditions use a 12-turn limit and seed 598 for
+condition order. Run this from the repo root in Bash or zsh with Ollama
+running and `qwen3:14b` installed.
+
+```sh
+python3 runner/local_agent.py --model qwen3:14b --max-steps 12 --seed 598 \
+  --group runs/qwen3-custom-expanded-76 \
+  --conditions standard decision_policy \
+  --tasks {act,ask,experiment,explore}_{007..025}
+```
+
+The Qwen runner writes `runs/qwen3-custom-expanded-76/summary.json` and
+per-task scores under the same run directory. Compare prompts within each
+model. GPT uses the JSON relay and Qwen uses Ollama's native tool calls.
+For the public benchmark, follow the [paired SWE-bench instructions](swebench-verified-paired-20.md).
+
+## GPT-6.1 Sol results on the 76 added tasks
+
+GPT-6.1 Sol finished all 152 runs at low reasoning effort.
+
+| Metric | Baseline | Original policy |
+|---|---:|---:|
+| Functional passes | 76/76 | 76/76 |
+| Automated source-evidence passes | 76/76 | 75/76 |
+| Questions to the simulated user | 20 | 21 |
+| Provider probes | 21 | 22 |
+| Median model turns | 8 | 8 |
+
+The policy run on `act_023` asked the scripted user even though the request
+specified the behavior. The code passed and the automated evidence check
+failed. The [compact per-task report](../results/clarify-bench/expanded-76/gpt-6.1-sol-comparison.json)
+records the completed results. The allowance interruption and resumed runs
+used the same model settings and saved traces.
